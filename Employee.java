@@ -3,6 +3,7 @@ public abstract class Employee {
     protected String firstName;
     protected String lastName;
     protected int departmentID;
+    protected int referralCount;
 
     public String getFullName(){
         return firstName + " " + lastName;
@@ -14,6 +15,14 @@ public abstract class Employee {
 
     public int getEmployeeID(){
         return employeeID;
+    }
+
+    public void addReferral() {
+        referralCount++;
+    }
+
+    public int getReferralCount() {
+        return referralCount;
     }
 
     public abstract String getPay();
