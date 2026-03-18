@@ -1,0 +1,57 @@
+import java.util.ArrayList;
+
+public class Department {
+    private int departmentId;
+    private String departmentName;
+
+    public ArrayList<Employee> headCount;
+    private double budget;
+
+    Department(int di, String dn, ArrayList<Employee> hc, int b){
+        this.departmentId = di;
+        this.departmentName = dn;
+        this.headCount = hc;
+        this.budget = b;
+    }
+
+    public int getDepartmentId(){
+        return this.departmentId;
+    }
+
+    public String getDepartmentName(){
+        return this.departmentName;
+    }
+
+    public double getBudget(){
+        return this.budget;
+    }
+
+    public void setBudget(double b){
+        this.budget = b;
+    }
+
+    public void addEmployee(Employee e){
+        if(this.headCount.contains(e)){
+            System.out.println(this.departmentName + "already contains " + e.getFullName());
+        }else{
+            headCount.add(e);
+        }
+    }
+
+    //Implementation of removeEmployee with Employee object, could be changed to remove based on id at later point
+    public void removeEmployee(Employee e){
+        if(!this.headCount.contains(e)){
+            System.out.println("No employee " + e.getFullName() + " present in " + this.departmentName);
+        }else{
+            headCount.remove(e);
+        }
+    }
+
+    public ArrayList<String> getEmployeeList(){
+        ArrayList<String> employeeList = new ArrayList<String>();
+        for(Employee e: headCount){
+            employeeList.add(e.getFullName());
+        }
+        return employeeList;
+    }
+}
