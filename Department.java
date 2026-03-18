@@ -1,21 +1,21 @@
 import java.util.ArrayList;
 
 public class Department {
-    private int departmentId;
+    private int departmentID;
     private String departmentName;
 
     public ArrayList<Employee> headCount;
     private double budget;
 
     Department(int di, String dn, ArrayList<Employee> hc, int b){
-        this.departmentId = di;
+        this.departmentID = di;
         this.departmentName = dn;
         this.headCount = hc;
         this.budget = b;
     }
 
-    public int getDepartmentId(){
-        return this.departmentId;
+    public int getDepartmentID(){
+        return this.departmentID;
     }
 
     public String getDepartmentName(){
