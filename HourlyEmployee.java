@@ -5,8 +5,8 @@ public class HourlyEmployee extends Employee{
     public HourlyEmployee(String f, String l, int ei, int di, double hr, double hw){
         this.firstName = f;
         this.lastName = l;
-        this.employeeId = ei;
-        this.departmentId = di;
+        this.employeeID = ei;
+        this.departmentID = di;
         this.hourlyRate = hr;
         this.hoursWorked = hw;
     }

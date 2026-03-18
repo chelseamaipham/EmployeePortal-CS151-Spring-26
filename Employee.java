@@ -1,19 +1,19 @@
 public abstract class Employee {
-    protected int employeeId;
+    protected int employeeID;
     protected String firstName;
     protected String lastName;
-    protected int departmentId;
+    protected int departmentID;
 
     public String getFullName(){
         return firstName + " " + lastName;
     } 
 
-    public int getDepartmentId(){
-        return departmentId;
+    public int getDepartmentID(){
+        return departmentID;
     }
 
     public int getEmployeeID(){
-        return employeeId;
+        return employeeID;
     }
 
     public abstract String getPay();
