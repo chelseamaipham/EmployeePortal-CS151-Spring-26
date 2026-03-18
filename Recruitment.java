@@ -40,6 +40,11 @@ public class Recruitment {
         if (referrer == null || candidate == null || dept == null) {
             throw new IllegalArgumentException("Please ensure that the Employee and Departments are not empty.");
         }
+        
+        dept.addEmployee(candidate);
+        referrer.addReferral(); // add to referralCount
+        System.out.println(referrer.getFullName() + " referred " + candidate.getFullName());
+        
     }
 
 
