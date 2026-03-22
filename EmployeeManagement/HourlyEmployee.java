@@ -1,8 +1,14 @@
+package EmployeeManagement;
 public class HourlyEmployee extends Employee{
+    static int count;
     private double hourlyRate;
     private double hoursWorked;
 
-    public HourlyEmployee(String f, String l, int ei, int di, double hr, double hw){
+    public HourlyEmployee(String f, String l, int ei, int di, double hr, double hw) throws Exception{
+        count++;
+        if(count > 100){
+            throw new Exception("Exceeded object limit");
+        }
         this.firstName = f;
         this.lastName = l;
         this.employeeID = ei;
@@ -13,7 +19,9 @@ public class HourlyEmployee extends Employee{
 
     @Override
     public String getPay() {
-        return "$" + hourlyRate*hoursWorked;
+        Double pay = hourlyRate*hoursWorked;
+        String pay_string = String.format("%.2f", pay);
+        return "$" + pay_string;
     }
 
     @Override
@@ -27,5 +35,9 @@ public class HourlyEmployee extends Employee{
 
     public void setHW(double hw){
         this.hoursWorked = hw;
+    }
+
+    public static void resetCount() {
+        count = 0;
     }
 }
