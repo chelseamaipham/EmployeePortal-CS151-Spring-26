@@ -1,3 +1,5 @@
+package EmployeeManagement;
+
 public class Payroll {
 
     public void wageStatus(Employee e) {

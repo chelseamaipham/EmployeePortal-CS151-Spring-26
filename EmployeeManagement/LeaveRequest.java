@@ -1,3 +1,4 @@
+package EmployeeManagement;
 public class LeaveRequest {
     private int requestID;
     private String status;
