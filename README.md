@@ -13,4 +13,5 @@ An Employee Portal used by HR and workers in business enterprises.
 ## Contributions
 - Addison Schleigh: Department and HourlyEmployee
 - Shannon Lo: Recruitment and Payroll
+  - UML Diagram
 - Ysbrandt Seghers: LeaveRequest and Benefits
