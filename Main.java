@@ -55,7 +55,7 @@ public class Main {
                         String fn = scanner.nextLine();
                         System.out.println("Input last name:");
                         String ln = scanner.nextLine();
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0);
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111)123-4567");
                         empList.add(newEmp);
                         break;
                     case "2":

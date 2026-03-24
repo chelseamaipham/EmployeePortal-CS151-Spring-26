@@ -5,6 +5,8 @@ public abstract class Employee {
     protected String lastName;
     protected int departmentID;
     protected int referralCount;
+    protected String email;
+    protected String phone;
 
     public String getFullName(){
         return firstName + " " + lastName;
@@ -24,6 +26,11 @@ public abstract class Employee {
 
     public int getReferralCount() {
         return referralCount;
+    }
+
+    public void updateContactInfo(String e, String p){
+        this.email = e;
+        this.phone = p;
     }
 
     public abstract String getPay();
