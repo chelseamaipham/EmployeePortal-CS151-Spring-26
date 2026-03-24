@@ -11,6 +11,6 @@ An Employee Portal used by HR and workers in business enterprises.
 ## Usage
 
 ## Contributions
-- Addison Schleigh: Department
+- Addison Schleigh: Department and HourlyEmployee
 - Shannon Lo: Recruitment and Payroll
 - Ysbrandt Seghers: LeaveRequest and Benefits
