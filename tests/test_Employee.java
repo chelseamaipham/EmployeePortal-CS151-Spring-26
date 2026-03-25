@@ -21,7 +21,7 @@ public class test_Employee {
     public void testName(){
         HourlyEmployee.resetCount();
         try {
-            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40);
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40, "Email", "111");
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -33,7 +33,7 @@ public class test_Employee {
     public void testPay(){
         HourlyEmployee.resetCount();
         try {
-            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40);
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40, "Email", "111");
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -45,7 +45,7 @@ public class test_Employee {
     public void testEmploymentType(){
         HourlyEmployee.resetCount();
         try {
-            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40);
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40, "Email","Phone");
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -56,11 +56,11 @@ public class test_Employee {
     public void testObjectLimit() throws Exception{
         HourlyEmployee.resetCount();
         for(int i = 0; i < 100; i++){
-            new HourlyEmployee("John","Doe",i,5678,20,40);
+            new HourlyEmployee("John","Doe",i,5678,20,40,"Email","Phone");
         }
 
         assertThrows(Exception.class, () -> {
-            new HourlyEmployee("Last", "One", 1234, 5678, 20, 40);
+            new HourlyEmployee("Last", "One", 1234, 5678, 20, 40,"Email","Phone");
         });
     }
 }

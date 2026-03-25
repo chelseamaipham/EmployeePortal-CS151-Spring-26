@@ -4,7 +4,7 @@ public class HourlyEmployee extends Employee{
     private double hourlyRate;
     private double hoursWorked;
 
-    public HourlyEmployee(String f, String l, int ei, int di, double hr, double hw) throws Exception{
+    public HourlyEmployee(String f, String l, int ei, int di, double hr, double hw, String e, String p) throws Exception{
         count++;
         if(count > 100){
             throw new Exception("Exceeded object limit");
@@ -15,6 +15,8 @@ public class HourlyEmployee extends Employee{
         this.departmentID = di;
         this.hourlyRate = hr;
         this.hoursWorked = hw;
+        this.email = e;
+        this.phone = p;
     }
 
     @Override
