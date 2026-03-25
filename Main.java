@@ -1,16 +1,22 @@
 import java.util.Scanner;
 import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Employee;
+import EmployeeManagement.Recruitment;
+import EmployeeManagement.Department;
 import java.util.ArrayList;
 
 public class Main {
     //Where UI/UX will be managed
     static ArrayList<Employee> empList = new ArrayList<Employee>();
-        public static void main(String[] args) throws Exception {
+    static ArrayList<Department> deptList = new ArrayList<Department>();
+    static Recruitment recruitment = new Recruitment();
+            public static void main(String[] args) throws Exception {
             Scanner scanner = new Scanner(System.in);
             String input;
             while(true) {
+                System.out.println();
                 System.out.println("Main Menu");
+                System.out.println("---------");
                 System.out.println("1. Employee");
                 System.out.println("2. Department");
                 System.out.println("3. Recruitment");
@@ -29,6 +35,10 @@ public class Main {
                 switch(input){
                     case "1":
                         employeeMenu(scanner);
+                        break;
+                    
+                    case "3": // added recruitmentMenu
+                        recruitmentMenu(scanner);
                         break;
                 }
             }
@@ -74,6 +84,35 @@ public class Main {
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
+                }
+            }
+        }
+
+
+        public static void recruitmentMenu(Scanner scanner) throws Exception {
+            while(true) {
+                // RecruitmentMenu Options 
+                
+                // Print employee menu options (1-3 + EXIT)
+                // Read user input
+                // Work in progress
+
+                System.out.println();
+                System.out.println("Recruitment Menu");
+                System.out.println("----------------");
+                System.out.println("1. Hire Employee");
+                System.out.println("2. Fire Employee");
+                System.out.println("3. Transfer Employee");
+                System.out.println("4. Internal Hire");
+                System.out.println("5. Referral");
+                System.out.println("6. Return to previous Menu");
+                System.out.println("Enter Choices 1-6 (or EXIT)");
+                String input = scanner.nextLine();
+
+            if(input.equals("EXIT")){
+                System.out.println("Exiting Program...");
+                System.exit(0);
+                return;
             }
         }
     }
