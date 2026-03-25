@@ -1,3 +1,4 @@
+package EmployeeManagement;
 import java.util.ArrayList;
 
 public class Department {
@@ -7,7 +8,7 @@ public class Department {
     public ArrayList<Employee> headCount;
     private double budget;
 
-    Department(int di, String dn, ArrayList<Employee> hc, int b){
+    public Department(int di, String dn, ArrayList<Employee> hc, int b){
         this.departmentID = di;
         this.departmentName = dn;
         this.headCount = hc;

@@ -1,6 +1,80 @@
+import java.util.Scanner;
+import EmployeeManagement.HourlyEmployee;
+import EmployeeManagement.Employee;
+import java.util.ArrayList;
+
 public class Main {
     //Where UI/UX will be managed
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+    static ArrayList<Employee> empList = new ArrayList<Employee>();
+        public static void main(String[] args) throws Exception {
+            Scanner scanner = new Scanner(System.in);
+            String input;
+            while(true) {
+                System.out.println("Main Menu");
+                System.out.println("1. Employee");
+                System.out.println("2. Department");
+                System.out.println("3. Recruitment");
+                System.out.println("4. Payroll");
+                System.out.println("5. Benefits");
+                System.out.println("6. Leave Request");
+                System.out.println("Enter a choice: 1-6 (or EXIT)");
+                input = scanner.nextLine();
+    
+                if(input.equals("EXIT")){
+                    System.out.println("Exiting Program...");
+                    System.exit(0);
+                    return;
+                }
+    
+                switch(input){
+                    case "1":
+                        employeeMenu(scanner);
+                        break;
+                }
+            }
+        }
+    
+        public static void employeeMenu(Scanner scanner) throws Exception {
+            while(true){
+                System.out.println("EmployeeMenu");
+                System.out.println("1. Add Employee");
+                System.out.println("2. View Emloyees");
+                System.out.println("3. Return to previous Menu");
+                System.out.println("Enter Choices 1-(TBD) (or EXIT)");
+                String input = scanner.nextLine();
+    
+                if(input.equals("EXIT")){
+                    System.out.println("Exiting Program...");
+                    System.exit(0);
+                    return;
+                }
+                switch (input){
+                    case "1":
+                        System.out.println("Input paramters for Hourly Employee:");
+                        System.out.println("Input first Name");
+                        String fn = scanner.nextLine();
+                        System.out.println("Input last name:");
+                        String ln = scanner.nextLine();
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111)123-4567");
+                        empList.add(newEmp);
+                        break;
+                    case "2":
+                        int i = 1;
+                        System.out.println("What Employee do you want to view?");
+                        for(Employee emp : empList){
+                            System.out.println(i + ". " + emp.getFullName());
+                            i++;
+                        }
+                        input = scanner.nextLine();
+                        if(input.equals("EXIT")){
+                            System.out.println("Exiting Program...");
+                            System.exit(0);
+                            return;
+                        }
+                    case "3":
+                        System.out.println("Returning to previous menu");
+                        return;
+            }
+        }
     }
 }
