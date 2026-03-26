@@ -46,7 +46,7 @@ public class Main {
     
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
-                System.out.println("EmployeeMenu");
+                System.out.println("Employee Menu");
                 System.out.println("1. Add Employee");
                 System.out.println("2. View Emloyees");
                 System.out.println("3. Return to previous Menu");
@@ -105,7 +105,7 @@ public class Main {
                 System.out.println("3. Transfer Employee");
                 System.out.println("4. Internal Hire");
                 System.out.println("5. Referral");
-                System.out.println("6. Return to previous Menu");
+                System.out.println("6. Return to previous menu");
                 System.out.println("Enter Choices 1-6 (or EXIT)");
                 String input = scanner.nextLine();
 
@@ -113,6 +113,86 @@ public class Main {
                 System.out.println("Exiting Program...");
                 System.exit(0);
                 return;
+            }
+            switch(input){
+                case "1": // HIRES
+                    System.out.println("Enter first name of new employee:");
+                    String fn = scanner.nextLine();
+                    System.out.println("Enter last name of new employee:");
+                    String ln = scanner.nextLine();
+                    
+                    break;
+
+
+                case "2": // FIRES
+                    System.out.println("Select employee to fire:");
+                    // Scanner
+                    System.out.println("Select department to remove from:");
+                    // Scanner
+
+                    Employee firedEmp = empList.get(fireEmpIndex);                    
+
+                    if(deptList.isEmpty()){
+                        System.out.println("That department has bnot been found.");
+                        break;
+                    }
+
+                    break;
+
+
+                case "3": // TRANSFERS
+                    System.out.println("Select employee to transfer:");
+                    // Scanner
+
+
+                    if(empList.isEmpty()){
+                        System.out.println("The employee has not been found.");
+                        break;
+                    }
+                    System.out.println("Select department to transfer FROM:");
+                    // Scanner
+                    System.out.println("Select department to transfer TO:");
+                    // Scanner
+
+                    break;
+
+                
+                case "4": // INTERNAL HIRES
+                    if(empList.isEmpty()){
+                        System.out.println("The employee has not been found.");
+                        break;
+                    }
+                
+                    System.out.println("Select employee for internal hire:");
+                    // Scanner
+
+                    break;
+
+                
+                case "5": // REFERRALS
+                    if(empList.isEmpty()){
+                        System.out.println("The employee has not been found.");
+                        break;
+                    }
+                    System.out.println("Select referring employee:");
+                    // Scanner
+                    System.out.println("Enter first name of candidate for position:");
+                    // Scanner
+                    System.out.println("Enter last name of candidate:");
+                    // Scanner 
+                    
+                    if(deptList.isEmpty()){
+                        System.out.println("No departments found.");
+                        break;
+                    }
+                
+                    break;
+
+
+                case "6": // RETURNING
+                    System.out.println("Returning to previous menu");
+                    return;
+
             }
         }
     }
