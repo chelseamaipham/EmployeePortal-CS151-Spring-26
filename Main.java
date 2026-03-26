@@ -86,7 +86,7 @@ public class Main {
                         Integer intInput = Integer.parseInt(input);
                         if(empMap.containsKey(intInput)){
                             Employee selectedEmployee = empMap.get(intInput);
-                            // selectedEmployeeMenu(scanner, selectedEmployee);
+                            //Gives details on selected Employee, using get
                         }
                     case "3":
                         System.out.println("Returning to previous menu");
