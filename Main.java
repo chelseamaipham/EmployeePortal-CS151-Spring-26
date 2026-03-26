@@ -4,10 +4,12 @@ import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main {
     //Where UI/UX will be managed
-    static ArrayList<Employee> empList = new ArrayList<Employee>();
+    //static ArrayList<Employee> empList = new ArrayList<Employee>();
+    static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static ArrayList<Department> deptList = new ArrayList<Department>();
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
@@ -65,15 +67,15 @@ public class Main {
                         String fn = scanner.nextLine();
                         System.out.println("Input last name:");
                         String ln = scanner.nextLine();
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111)123-4567");
-                        empList.add(newEmp);
+                        System.out.println("Input employee ID");
+                        int ei = scanner.nextInt();
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, 0, 0, 0,"email","(111)123-4567");
+                        empMap.put(ei, newEmp);
                         break;
                     case "2":
-                        int i = 1;
                         System.out.println("What Employee do you want to view?");
-                        for(Employee emp : empList){
-                            System.out.println(i + ". " + emp.getFullName());
-                            i++;
+                        for(Integer ID : empMap.keySet()){
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
                         }
                         input = scanner.nextLine();
                         if(input.equals("EXIT")){
@@ -81,13 +83,19 @@ public class Main {
                             System.exit(0);
                             return;
                         }
+                        Integer intInput = Integer.parseInt(input);
+                        if(empMap.containsKey(intInput)){
+                            Employee selectedEmployee = empMap.get(intInput);
+                            // selectedEmployeeMenu(scanner, selectedEmployee);
+                        }
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
+                    default:
+                        System.out.println("Invalid response");
                 }
             }
         }
-
 
         public static void recruitmentMenu(Scanner scanner) throws Exception {
             while(true) {
