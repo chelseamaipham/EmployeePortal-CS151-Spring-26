@@ -9,7 +9,7 @@ public class Recruitment {
         }
  
         if (!fromDept.headCount.contains(e)) {
-            System.out.println("Unable to transdfer employee: " + e.getFullName() + " is not in " + fromDept.getDepartmentName() + ".");
+            System.out.println("Unable to transfer employee: " + e.getFullName() + " is not in " + fromDept.getDepartmentName() + ".");
             return;
         }
  
