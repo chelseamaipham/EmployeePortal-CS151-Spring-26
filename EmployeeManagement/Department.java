@@ -23,7 +23,7 @@ public class Department {
     public HashMap<Integer, Employee> headCount;
     private double budget;
 
-    public Department(int di, String dn, HashMap<Integer, Employee> hc, int b) throws Exception{
+    public Department(int di, String dn, HashMap<Integer, Employee> hc, double b) throws Exception{
         count++;
         if(count > MAX_INSTANCE){
             throw new Exception("Exceeded object limit");
