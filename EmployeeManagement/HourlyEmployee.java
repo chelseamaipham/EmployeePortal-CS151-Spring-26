@@ -32,6 +32,14 @@ public class HourlyEmployee extends Employee{
         return "Hourly Employee";
     }
 
+    public double estimateAnnualPay() {
+        return hourlyRate * hoursWorked * 52;
+    }
+
+    public boolean isFullTime() {
+        return hoursWorked >= 40;
+    }
+
     public double getRate(){
         return this.hourlyRate;
     }
@@ -47,8 +55,6 @@ public class HourlyEmployee extends Employee{
     public void setHW(int hw){
         this.hoursWorked = hw;
     }
-
-    
 
     @Override
     public String toString(){
