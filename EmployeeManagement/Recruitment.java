@@ -2,6 +2,13 @@ package EmployeeManagement;
 // import java.util.*;
 
 public class Recruitment {
+    /**
+     * Makes sure that proper rewards are given for Recruitment activites across departments and externally hired candidates.
+     * 
+     * @param e
+     * @param fromDept
+     * @param toDept
+     */
 
     public void transferEmployee(Employee e, Department fromDept, Department toDept) {
         if (e == null || fromDept == null || toDept == null) {

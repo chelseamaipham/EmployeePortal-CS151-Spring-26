@@ -82,7 +82,7 @@ public class Main {
                             System.exit(0);
                             return;
                         }
-                        
+
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
@@ -123,6 +123,7 @@ public class Main {
                     String fn = scanner.nextLine();
                     System.out.println("Enter last name of new employee:");
                     String ln = scanner.nextLine();
+                    
                     break;
 
 
@@ -132,7 +133,7 @@ public class Main {
                     System.out.println("Select department to remove from:");
                     // Scanner
 
-                    Employee firedEmp = empList.get(fireEmpIndex);                    
+                    // Employee firedEmp = empList.get(fireEmpIndex);                    
 
                     if(deptList.isEmpty()){
                         System.out.println("That department has not been found.");
@@ -149,6 +150,7 @@ public class Main {
                         System.out.println("The employee has not been found.");
                         break;
                     }
+
                     System.out.println("Select department to transfer FROM:");
                     // Scanner
                     System.out.println("Select department to transfer TO:");

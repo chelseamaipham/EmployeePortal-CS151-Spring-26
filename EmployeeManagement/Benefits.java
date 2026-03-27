@@ -1,5 +1,22 @@
 package EmployeeManagement;
 public class Benefits {
+    /**
+     * Documents and changes Employee benefits.
+     * 
+     * @param employee
+     * @param planLevel
+     * @param status
+     * @param benefitID
+     * @param s
+     * 
+     * 
+     *  + benefitStatus() : String
+        + currentBenefits() : boolean 
+        + cancelEnrollment(Benefits cancelReason) : void
+        + enrollmentDate() :  java.time.LocalDate 
+        + expiryDate() : java.time.LocalDate    
+     */
+
     private Employee employee;
     private String planLevel;
     private String status;
