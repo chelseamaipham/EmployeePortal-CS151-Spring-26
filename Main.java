@@ -123,7 +123,7 @@ public class Main {
                     String fn = scanner.nextLine();
                     System.out.println("Enter last name of new employee:");
                     String ln = scanner.nextLine();
-                    
+
                     break;
 
 
@@ -193,6 +193,10 @@ public class Main {
                     return;
 
             }
+        }
+
+        //public static void recruitmentMenu(Scanner scanner) throws Exception {
+
         }
     }
 }
