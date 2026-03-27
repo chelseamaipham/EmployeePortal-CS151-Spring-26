@@ -1,12 +1,13 @@
 package EmployeeManagement;
 public class HourlyEmployee extends Employee{
     static int count;
+    static int MAX_INSTANCE = 100;
     private double hourlyRate;
     private int hoursWorked;
 
     public HourlyEmployee(String f, String l, int ei, int di, double hr, int hw, String e, String p) throws Exception{
         count++;
-        if(count > 100){
+        if(count > MAX_INSTANCE){
             throw new Exception("Exceeded object limit");
         }
         this.firstName = f;
@@ -46,6 +47,8 @@ public class HourlyEmployee extends Employee{
     public void setHW(int hw){
         this.hoursWorked = hw;
     }
+
+    
 
     @Override
     public String toString(){

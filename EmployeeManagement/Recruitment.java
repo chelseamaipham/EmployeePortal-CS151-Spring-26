@@ -8,12 +8,12 @@ public class Recruitment {
             throw new IllegalArgumentException("Please ensure that the Employee and Departments are not empty.");
         }
  
-        if (!fromDept.headCount.contains(e)) {
+        if (!fromDept.headCount.containsValue(e)) {
             System.out.println("Unable to transfer employee: " + e.getFullName() + " is not in " + fromDept.getDepartmentName() + ".");
             return;
         }
  
-        fromDept.removeEmployee(e);
+        fromDept.removeEmployee(e.getEmployeeID());
         toDept.addEmployee(e);
  
         System.out.println(e.getFullName() + " transferred from " + fromDept.getDepartmentName() + " to " + toDept.getDepartmentName() + ".");

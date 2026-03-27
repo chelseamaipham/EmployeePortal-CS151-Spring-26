@@ -12,14 +12,16 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+
 
 public class test_Department {
     @Test
     public void test_name() throws Exception{
         Department.resetCount();
         HourlyEmployee he = new HourlyEmployee(null, null, 0, 0, 0, 0,null,null);
-        ArrayList<Employee> empList = new ArrayList<Employee>();
-        empList.add(he);
+        HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
+        empList.put(he.getEmployeeID(), he);
         Department dept = new Department(1234,"Accounting", empList, 80000);
         String name = dept.getDepartmentName();
         assertEquals("Accounting", name);
@@ -28,21 +30,21 @@ public class test_Department {
     @Test
     public void test_addEmployee() throws Exception{
         HourlyEmployee he = new HourlyEmployee("John", "Doe", 0, 0, 0, 0, null, null);
-        ArrayList<Employee> empList = new ArrayList<Employee>();
+        HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
         Department dept = new Department(123, null, empList, 0);
         dept.addEmployee(he);
-        assertTrue(dept.headCount.contains(he));
+        assertTrue(dept.headCount.containsValue(he));
     }
 
     @Test
     public void test_removeEmployee() throws Exception{
         Department.resetCount();
         HourlyEmployee he = new HourlyEmployee(null, null, 0, 0, 0, 0,null,null);
-        ArrayList<Employee> empList = new ArrayList<Employee>();
-        empList.add(he);
+        HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
+        empList.put(he.getEmployeeID(),he);
         Department dept = new Department(123, null, empList, 0);
-        dept.removeEmployee(he);
-        assertFalse(dept.headCount.contains(he));
+        dept.removeEmployee(he.getEmployeeID());
+        assertFalse(dept.headCount.containsValue(he));
     }
 
     @Test
