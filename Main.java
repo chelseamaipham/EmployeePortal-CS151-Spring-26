@@ -6,7 +6,6 @@ import EmployeeManagement.Department;
 import java.util.ArrayList;
 
 public class Main {
-    //Where UI/UX will be managed
     static ArrayList<Employee> empList = new ArrayList<Employee>();
     static ArrayList<Department> deptList = new ArrayList<Department>();
     static Recruitment recruitment = new Recruitment();
@@ -16,7 +15,7 @@ public class Main {
             while(true) {
                 System.out.println();
                 System.out.println("Main Menu");
-                System.out.println("---------");
+                System.out.println("----------------");
                 System.out.println("1. Employee");
                 System.out.println("2. Department");
                 System.out.println("3. Recruitment");
@@ -47,6 +46,7 @@ public class Main {
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Employee Menu");
+                System.out.println("----------------");
                 System.out.println("1. Add Employee");
                 System.out.println("2. View Emloyees");
                 System.out.println("3. Return to previous Menu");
@@ -61,13 +61,14 @@ public class Main {
                 switch (input){
                     case "1":
                         System.out.println("Input paramters for Hourly Employee:");
-                        System.out.println("Input first Name");
+                        System.out.println("Input first name");
                         String fn = scanner.nextLine();
                         System.out.println("Input last name:");
                         String ln = scanner.nextLine();
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111)123-4567");
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111) 123-4567");
                         empList.add(newEmp);
                         break;
+
                     case "2":
                         int i = 1;
                         System.out.println("What Employee do you want to view?");
@@ -81,6 +82,7 @@ public class Main {
                             System.exit(0);
                             return;
                         }
+                        
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
@@ -114,13 +116,13 @@ public class Main {
                 System.exit(0);
                 return;
             }
+
             switch(input){
                 case "1": // HIRES
                     System.out.println("Enter first name of new employee:");
                     String fn = scanner.nextLine();
                     System.out.println("Enter last name of new employee:");
                     String ln = scanner.nextLine();
-                    
                     break;
 
 
@@ -133,17 +135,15 @@ public class Main {
                     Employee firedEmp = empList.get(fireEmpIndex);                    
 
                     if(deptList.isEmpty()){
-                        System.out.println("That department has bnot been found.");
+                        System.out.println("That department has not been found.");
                         break;
                     }
-
                     break;
 
 
                 case "3": // TRANSFERS
                     System.out.println("Select employee to transfer:");
                     // Scanner
-
 
                     if(empList.isEmpty()){
                         System.out.println("The employee has not been found.");
@@ -153,7 +153,6 @@ public class Main {
                     // Scanner
                     System.out.println("Select department to transfer TO:");
                     // Scanner
-
                     break;
 
                 
@@ -165,7 +164,6 @@ public class Main {
                 
                     System.out.println("Select employee for internal hire:");
                     // Scanner
-
                     break;
 
                 
@@ -185,12 +183,11 @@ public class Main {
                         System.out.println("No departments found.");
                         break;
                     }
-                
                     break;
 
 
                 case "6": // RETURNING
-                    System.out.println("Returning to previous menu");
+                    System.out.println("That department has not been found.");
                     return;
 
             }
