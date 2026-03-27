@@ -1,12 +1,12 @@
 package EmployeeManagement;
 public class Benefits {
-    private Employee employee;
+    private int employeeID;
     private String planLevel;
     private String status;
     private int benefitID;
 
-    public Benefits(Employee employee, String planLevel, String status, int benefitID){
-        this.employee = employee;
+    public Benefits(int employeeID, String planLevel, String status, int benefitID){
+        this.employeeID = employeeID;
         this.planLevel = planLevel;
         this.status = status;
         this.benefitID = benefitID;
