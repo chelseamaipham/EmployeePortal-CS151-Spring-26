@@ -4,9 +4,12 @@ import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main {
-    static ArrayList<Employee> empList = new ArrayList<Employee>();
+    //Where UI/UX will be managed
+    //static ArrayList<Employee> empList = new ArrayList<Employee>();
+    static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static ArrayList<Department> deptList = new ArrayList<Department>();
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
@@ -35,7 +38,9 @@ public class Main {
                     case "1":
                         employeeMenu(scanner);
                         break;
-                    
+                    case "2":
+                        departmentMenu(scanner);
+                        break;
                     case "3": // added recruitmentMenu
                         recruitmentMenu(scanner);
                         break;
@@ -46,7 +51,6 @@ public class Main {
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Employee Menu");
-                System.out.println("----------------");
                 System.out.println("1. Add Employee");
                 System.out.println("2. View Emloyees");
                 System.out.println("3. Return to previous Menu");
@@ -65,16 +69,16 @@ public class Main {
                         String fn = scanner.nextLine();
                         System.out.println("Input last name:");
                         String ln = scanner.nextLine();
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, 0, 0, 0, 0,"email","(111) 123-4567");
-                        empList.add(newEmp);
+                        System.out.println("Input employee ID");
+                        int ei = scanner.nextInt();
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, 0, 0, 0,"email","(111)123-4567");
+                        empMap.put(ei, newEmp);
                         break;
 
                     case "2":
-                        int i = 1;
-                        System.out.println("What Employee do you want to view?");
-                        for(Employee emp : empList){
-                            System.out.println(i + ". " + emp.getFullName());
-                            i++;
+                        System.out.println("What Employee do you want to view in more detail?");
+                        for(Integer ID : empMap.keySet()){
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
                         }
                         input = scanner.nextLine();
                         if(input.equals("EXIT")){
@@ -82,14 +86,28 @@ public class Main {
                             System.exit(0);
                             return;
                         }
-
+                        Integer intInput = Integer.parseInt(input);
+                        if(empMap.containsKey(intInput)){
+                            Employee selectedEmployee = empMap.get(intInput);
+                            System.out.println(selectedEmployee.toString());
+                            break;
+                        }
+                        break;
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
+                    default:
+                        System.out.println("Invalid response");
                 }
             }
         }
 
+        public static void departmentMenu(Scanner scanner) throws Exception {
+            while(true){
+                System.out.println("Department Menu");
+                System.out.println("1. ");
+            }
+        }
 
         public static void recruitmentMenu(Scanner scanner) throws Exception {
             while(true) {

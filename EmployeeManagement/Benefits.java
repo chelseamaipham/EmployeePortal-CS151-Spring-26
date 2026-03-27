@@ -1,31 +1,14 @@
 package EmployeeManagement;
 public class Benefits {
-    /**
-     * Documents and changes Employee benefits.
-     * 
-     * @param employee
-     * @param planLevel
-     * @param status
-     * @param benefitID
-     * @param s
-     * 
-     * 
-     *  + benefitStatus() : String
-        + currentBenefits() : boolean 
-        + cancelEnrollment(Benefits cancelReason) : void
-        + enrollmentDate() :  java.time.LocalDate 
-        + expiryDate() : java.time.LocalDate    
-     */
-
-    private Employee employee;
+    private int employeeID;
     private String planLevel;
     private String status;
     private int benefitID;
 
-    public Benefits(Employee employee, String planLevel, String status, int benefitID){
-        this.employee = employee;
-        this.planLevel = "";
-        this.status = "";
+    public Benefits(int employeeID, String planLevel, String status, int benefitID){
+        this.employeeID = employeeID;
+        this.planLevel = planLevel;
+        this.status = status;
         this.benefitID = benefitID;
     }
     public String getStatus(){
@@ -43,4 +26,5 @@ public class Benefits {
     public int getBenefitID(){
         return benefitID;
     }
+
 }
