@@ -2,6 +2,16 @@ package EmployeeManagement;
 import java.util.ArrayList;
 
 public class Department {
+    /**
+     * Controls employee Department changes.
+     * 
+     * @param di The Department ID.
+     * @param dn The Department Name.
+     * @param hc The head count of how many people within the ArrayList of employees
+     * @param b Information about the Department's budget
+     * @param e Addressing the employee 
+     * 
+     */
     private int departmentID;
     private String departmentName;
 
