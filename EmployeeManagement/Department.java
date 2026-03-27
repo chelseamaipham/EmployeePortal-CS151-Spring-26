@@ -1,14 +1,22 @@
 package EmployeeManagement;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Department {
     private int departmentID;
     private String departmentName;
+    static int count;
+    private static int MAX_INSTANCE = 100;
 
-    public ArrayList<Employee> headCount;
+    // public ArrayList<Employee> headCount;
+    public HashMap<Integer, Employee> headCount;
     private double budget;
 
-    public Department(int di, String dn, ArrayList<Employee> hc, int b){
+    public Department(int di, String dn, HashMap<Integer, Employee> hc, int b) throws Exception{
+        count++;
+        if(count > MAX_INSTANCE){
+            throw new Exception("Exceeded object limit");
+        }
         this.departmentID = di;
         this.departmentName = dn;
         this.headCount = hc;
@@ -31,28 +39,58 @@ public class Department {
         this.budget = b;
     }
 
+    public void setDepartmentID(int departmentID) {
+        this.departmentID = departmentID;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
+    }
+
+    public void setHeadCount(HashMap<Integer, Employee> headCount) {
+        this.headCount = headCount;
+    }
+
     public void addEmployee(Employee e){
-        if(this.headCount.contains(e)){
+        if(this.headCount.containsValue(e)){
             System.out.println(this.departmentName + "already contains " + e.getFullName());
         }else{
-            headCount.add(e);
+            headCount.put(e.getEmployeeID(), e);
         }
     }
 
     //Implementation of removeEmployee with Employee object, could be changed to remove based on id at later point
-    public void removeEmployee(Employee e){
-        if(!this.headCount.contains(e)){
-            System.out.println("No employee " + e.getFullName() + " present in " + this.departmentName);
+    public void removeEmployee(int ID){
+        if(!this.headCount.containsKey(ID)){
+            System.out.println("No employee with ID " + ID + " present in " + this.departmentName);
         }else{
-            headCount.remove(e);
+            headCount.remove(ID);
         }
     }
 
     public ArrayList<String> getEmployeeList(){
         ArrayList<String> employeeList = new ArrayList<String>();
-        for(Employee e: headCount){
-            employeeList.add(e.getFullName());
+        for(Integer ID: headCount.keySet()){
+            employeeList.add(headCount.get(ID).getFullName());
         }
         return employeeList;
     }
+
+    public int getNumInDept(){
+        return headCount.size();
+    }
+
+    public static void resetCount() {
+        count = 0;
+    }
+
+    @Override
+    public String toString() {
+        return "Department= " + this.departmentID +
+         "\nDepartment Name= " + this.departmentName +
+          "\nBudget =" + this.budget +
+           "\n Head Count" + this.getEmployeeList();
+    }
+
+    
 }
