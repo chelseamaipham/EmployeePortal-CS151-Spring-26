@@ -38,7 +38,9 @@ public class Main {
                     case "1":
                         employeeMenu(scanner);
                         break;
-                    
+                    case "2":
+                        departmentMenu(scanner);
+                        break;
                     case "3": // added recruitmentMenu
                         recruitmentMenu(scanner);
                         break;
@@ -48,7 +50,7 @@ public class Main {
     
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
-                System.out.println("EmployeeMenu");
+                System.out.println("Employee Menu");
                 System.out.println("1. Add Employee");
                 System.out.println("2. View Emloyees");
                 System.out.println("3. Return to previous Menu");
@@ -73,7 +75,7 @@ public class Main {
                         empMap.put(ei, newEmp);
                         break;
                     case "2":
-                        System.out.println("What Employee do you want to view?");
+                        System.out.println("What Employee do you want to view in more detail?");
                         for(Integer ID : empMap.keySet()){
                             System.out.println(ID + ": " + empMap.get(ID).getFullName());
                         }
@@ -86,14 +88,23 @@ public class Main {
                         Integer intInput = Integer.parseInt(input);
                         if(empMap.containsKey(intInput)){
                             Employee selectedEmployee = empMap.get(intInput);
-                            //Gives details on selected Employee, using get
+                            System.out.println(selectedEmployee.toString());
+                            break;
                         }
+                        break;
                     case "3":
                         System.out.println("Returning to previous menu");
                         return;
                     default:
                         System.out.println("Invalid response");
                 }
+            }
+        }
+
+        public static void departmentMenu(Scanner scanner) throws Exception {
+            while(true){
+                System.out.println("Department Menu");
+                System.out.println("1. ");
             }
         }
 

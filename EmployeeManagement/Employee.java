@@ -13,11 +13,11 @@ public abstract class Employee {
     } 
 
     public int getDepartmentID(){
-        return departmentID;
+        return this.departmentID;
     }
 
     public int getEmployeeID(){
-        return employeeID;
+        return this.employeeID;
     }
 
     public void addReferral() {
@@ -25,7 +25,15 @@ public abstract class Employee {
     }
 
     public int getReferralCount() {
-        return referralCount;
+        return this.referralCount;
+    }
+
+    public String getPhone(){
+        return this.phone;
+    }
+
+    public String getEmail(){
+        return this.email;
     }
 
     public void updateContactInfo(String e, String p){

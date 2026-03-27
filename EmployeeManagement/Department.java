@@ -4,11 +4,16 @@ import java.util.ArrayList;
 public class Department {
     private int departmentID;
     private String departmentName;
+    static int count;
 
     public ArrayList<Employee> headCount;
     private double budget;
 
-    public Department(int di, String dn, ArrayList<Employee> hc, int b){
+    public Department(int di, String dn, ArrayList<Employee> hc, int b) throws Exception{
+        count++;
+        if(count > 100){
+            throw new Exception("Exceeded object limit");
+        }
         this.departmentID = di;
         this.departmentName = dn;
         this.headCount = hc;
@@ -54,5 +59,13 @@ public class Department {
             employeeList.add(e.getFullName());
         }
         return employeeList;
+    }
+
+    public int getNumInDept(){
+        return headCount.size();
+    }
+
+    public static void resetCount() {
+        count = 0;
     }
 }

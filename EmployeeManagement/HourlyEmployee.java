@@ -39,6 +39,16 @@ public class HourlyEmployee extends Employee{
         this.hoursWorked = hw;
     }
 
+    @Override
+    public String toString(){
+        String string = """
+                Name: {this.getFullName()}
+                Employee ID: {this.getEmployeeID()}
+                Department ID: {thus.getDepartmentID()}
+                """;
+        return string;
+    }
+
     public static void resetCount() {
         count = 0;
     }
