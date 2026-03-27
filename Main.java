@@ -164,7 +164,7 @@ public class Main {
                     System.out.println("Select employee to transfer:");
                     // Scanner
 
-                    if(empList.isEmpty()){
+                    if(empMap.isEmpty()){
                         System.out.println("The employee has not been found.");
                         break;
                     }
@@ -177,7 +177,7 @@ public class Main {
 
                 
                 case "4": // INTERNAL HIRES
-                    if(empList.isEmpty()){
+                    if(empMap.isEmpty()){
                         System.out.println("The employee has not been found.");
                         break;
                     }
@@ -188,7 +188,7 @@ public class Main {
 
                 
                 case "5": // REFERRALS
-                    if(empList.isEmpty()){
+                    if(empMap.isEmpty()){
                         System.out.println("The employee has not been found.");
                         break;
                     }
