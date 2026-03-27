@@ -65,7 +65,7 @@ public class Main {
                 switch (input){
                     case "1":
                         System.out.println("Input paramters for Hourly Employee:");
-                        System.out.println("Input first Name");
+                        System.out.println("Input first name");
                         String fn = scanner.nextLine();
                         System.out.println("Input last name:");
                         String ln = scanner.nextLine();
