@@ -13,8 +13,14 @@ public class Main {
     static HashMap<Integer,Department> deptList = new HashMap<Integer, Department>();
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
-            Scanner scanner = new Scanner(System.in);
-            String input;
+                HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");   
+                empMap.put(null, initialEmp);
+                HashMap<Integer,Employee> initialHeadCount = new HashMap<Integer,Employee>();
+                initialHeadCount.put(initialEmp.getEmployeeID(), initialEmp);
+                Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000); 
+                deptList.put(initialDept.getDepartmentID(), initialDept);
+                Scanner scanner = new Scanner(System.in);
+                String input;
             while(true) {
                 System.out.println();
                 System.out.println("Main Menu");
