@@ -7,17 +7,19 @@ public abstract class Employee {
     protected int referralCount;
     protected String email;
     protected String phone;
+    protected Schedule schedule = new Schedule();
+    
 
     public String getFullName(){
         return firstName + " " + lastName;
     } 
 
     public int getDepartmentID(){
-        return departmentID;
+        return this.departmentID;
     }
 
     public int getEmployeeID(){
-        return employeeID;
+        return this.employeeID;
     }
 
     public void addReferral() {
@@ -25,7 +27,15 @@ public abstract class Employee {
     }
 
     public int getReferralCount() {
-        return referralCount;
+        return this.referralCount;
+    }
+
+    public String getPhone(){
+        return this.phone;
+    }
+
+    public String getEmail(){
+        return this.email;
     }
 
     public void updateContactInfo(String e, String p){
@@ -35,4 +45,36 @@ public abstract class Employee {
 
     public abstract String getPay();
     public abstract String getEmploymentType();
+
+    public void setEmployeeID(int employeeID) {
+        this.employeeID = employeeID;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setDepartmentID(int departmentID) {
+        this.departmentID = departmentID;
+    }
+
+    public void setReferralCount(int referralCount) {
+        this.referralCount = referralCount;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public Schedule getSchedule() {
+        return this.schedule;
+    }
 }

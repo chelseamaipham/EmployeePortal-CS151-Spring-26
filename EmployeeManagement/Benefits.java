@@ -33,7 +33,7 @@ public class Benefits {
         return benefitID;
     }
     public void setBenefitID(int i){
-        benefitID = 1;
+        benefitID = i;
     }
     public String currentBenefits(int benefitID){
         if(benefitID == 1) {
@@ -64,16 +64,17 @@ public class Benefits {
         return "Benefits canceled: " + reason;
     }
 
-    public void setEnrollmentDate(String e){
-        enrollmentDate = e;
-    }
     public String getEnrollmentDate(){
         return enrollmentDate;
     }
-    public void setExpiryDate(String s){
-        expiryDate = s;
+    public void setEnrollmentDate(String e){
+        enrollmentDate = e;
     }
     public String getExpiryDate(){
         return expiryDate;
     }
+    public void setExpiryDate(String s){
+        expiryDate = s;
+    }
+
 }

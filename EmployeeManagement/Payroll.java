@@ -23,7 +23,7 @@ public class Payroll {
 
     public void requestPayrollReport(Department dept) {
         System.out.println("Payroll report for " + dept.getDepartmentName());
-        for (Employee e : dept.headCount) {
+        for (Employee e : dept.headCount.values()) {
             System.out.println(e.getFullName() + " - " + e.getPay());
         }
     }
