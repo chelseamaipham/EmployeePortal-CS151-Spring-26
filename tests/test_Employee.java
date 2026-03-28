@@ -52,6 +52,29 @@ public class test_Employee {
     }
 
     @Test
+    public void testExtimateAnnPay() throws Exception{
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 20, 40, "Email", "111");
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        String annPay = he.estimateAnnualPay();
+        assertEquals("$41600.00",annPay);
+    }
+
+    @Test
+    public void testFullTime() throws Exception{
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 80, 40, "Email", "111");
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        assertTrue(he.isFullTime());
+    }
+
+    @Test
     public void testObjectLimit() throws Exception{
         HourlyEmployee.resetCount();
         for(int i = 0; i < 100; i++){

@@ -23,7 +23,7 @@ public class Department {
     public HashMap<Integer, Employee> headCount;
     private double budget;
 
-    public Department(int di, String dn, HashMap<Integer, Employee> hc, int b) throws Exception{
+    public Department(int di, String dn, HashMap<Integer, Employee> hc, double b) throws Exception{
         count++;
         if(count > MAX_INSTANCE){
             throw new Exception("Exceeded object limit");
@@ -100,7 +100,8 @@ public class Department {
         return "Department= " + this.departmentID +
          "\nDepartment Name= " + this.departmentName +
           "\nBudget =" + this.budget +
-           "\n Head Count" + this.getEmployeeList();
+          "\nNumber of Employees in Department: " + this.getNumInDept() +
+           "\n Head Count: " + this.getEmployeeList();
     }
 
     

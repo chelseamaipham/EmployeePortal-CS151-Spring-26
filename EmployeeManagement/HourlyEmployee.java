@@ -32,8 +32,10 @@ public class HourlyEmployee extends Employee{
         return "Hourly Employee";
     }
 
-    public double estimateAnnualPay() {
-        return hourlyRate * hoursWorked * 52;
+    public String estimateAnnualPay() {
+        Double annPay = hourlyRate * hoursWorked * 52;
+        String payString = String.format("%.2f", annPay);
+        return "$" + payString;
     }
 
     public boolean isFullTime() {
@@ -60,12 +62,15 @@ public class HourlyEmployee extends Employee{
     public String toString(){
         return "Name: " + this.getFullName() +
                "\nEmployment Type: " + this.getEmploymentType() +
+               "\n Is Full Time?: " + this.isFullTime() +
                "\nEmployee ID: " + this.getEmployeeID() + 
                "\nDepartment ID: " + this.getDepartmentID() +
                "\nEmail: " + this.getEmail() + 
                "\nPhone: " + this.getPhone() + 
+               "\n Referrals: " + this.getReferralCount() +
                "\nHourly Rate: " + this.getRate() +
-               "\nHours Worked: " + this.getHW();
+               "\nHours Worked: " + this.getHW() +
+               "\nEstimated Annual Pay: " + this.estimateAnnualPay();
     }
 
     public static void resetCount() {
