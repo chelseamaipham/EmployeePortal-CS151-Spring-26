@@ -7,6 +7,8 @@ public abstract class Employee {
     protected int referralCount;
     protected String email;
     protected String phone;
+    protected Schedule schedule = new Schedule();
+    
 
     public String getFullName(){
         return firstName + " " + lastName;
@@ -70,5 +72,9 @@ public abstract class Employee {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public Schedule getSchedule() {
+        return this.schedule;
     }
 }
