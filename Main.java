@@ -3,14 +3,14 @@ import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Main {
     //Where UI/UX will be managed
     //static ArrayList<Employee> empList = new ArrayList<Employee>();
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
-    static ArrayList<Department> deptList = new ArrayList<Department>();
+    static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
+    
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
             Scanner scanner = new Scanner(System.in);
@@ -140,8 +140,35 @@ public class Main {
                 case "1": // HIRES
                     System.out.println("Enter first name of new employee:");
                     String fn = scanner.nextLine();
+
                     System.out.println("Enter last name of new employee:");
                     String ln = scanner.nextLine();
+
+                    System.out.println("Enter employee ID:");
+                    int ei = Integer.parseInt(scanner.nextLine());
+
+                    System.out.println("Enter hourly rate:");
+                    double hr = Double.parseDouble(scanner.nextLine());
+
+                    System.out.println("Enter hours worked:");
+                    int hw = Integer.parseInt(scanner.nextLine());
+
+                    System.out.println("Enter email:");
+                    String email = scanner.nextLine();
+
+                    System.out.println("Enter phone:");
+                    String phone = scanner.nextLine();
+
+                    System.out.println("Enter department ID to hire into:");
+                    int deptID = Integer.parseInt(scanner.nextLine());
+                    if(!deptList.containsKey(deptID)){
+                        System.out.println("Department not found.");
+                        break;
+                    }
+
+                    HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
+                    empMap.put(ei, newEmp);
+                    recruitment.hireEmployee(newEmp, deptList.get(deptID));
 
                     break;
 
