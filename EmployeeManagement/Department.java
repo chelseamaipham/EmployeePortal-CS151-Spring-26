@@ -66,6 +66,7 @@ public class Department {
         if(this.headCount.containsValue(e)){
             System.out.println(this.departmentName + "already contains " + e.getFullName());
         }else{
+            e.setDepartmentID(this.departmentID);
             headCount.put(e.getEmployeeID(), e);
         }
     }
@@ -75,6 +76,7 @@ public class Department {
         if(!this.headCount.containsKey(ID)){
             System.out.println("No employee with ID " + ID + " present in " + this.departmentName);
         }else{
+            headCount.get(ID).setDepartmentID(0);
             headCount.remove(ID);
         }
     }
