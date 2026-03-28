@@ -100,6 +100,7 @@ public class Department {
         return "Department= " + this.departmentID +
          "\nDepartment Name= " + this.departmentName +
           "\nBudget =" + this.budget +
+          "\nNumber of Employees in Department: " + this.getNumInDept() +
            "\n Head Count" + this.getEmployeeList();
     }
 

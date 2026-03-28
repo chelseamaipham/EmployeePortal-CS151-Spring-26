@@ -32,8 +32,10 @@ public class HourlyEmployee extends Employee{
         return "Hourly Employee";
     }
 
-    public double estimateAnnualPay() {
-        return hourlyRate * hoursWorked * 52;
+    public String estimateAnnualPay() {
+        Double annPay = hourlyRate * hoursWorked * 52;
+        String payString = String.format("%.2f", annPay);
+        return "$" + payString;
     }
 
     public boolean isFullTime() {
