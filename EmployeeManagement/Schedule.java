@@ -28,8 +28,29 @@ public class Schedule {
 
     }
 
-    public String changeSchedule(){
-        return ("");
+    public String changeSchedule(String date, int hours){
+        if (hours == 0) {
+            return "No changes, no hours inputted.";
+        }
+
+        if (hours > 0) {
+            String newShift = date + " " + " (" + hours + " hrs)";
+            shifts.add(newShift);
+
+            totalHours += hours;
+            return "Shift added: " + newShift + "\nNew total hours: " + totalHours;
+        } 
+
+        for (int i = 0; i < shifts.size(); i++) {
+            if (shifts.get(i).startsWith(date)) {
+                String removed = shifts.remove(i);
+                totalHours += hours;
+                if (totalHours < 0) totalHours = 0;
+                return "Shift removed: " + removed + "\nNew total hours: " + totalHours;
+            }
+        }
+
+        return "No shifts for " + date;
     }
 
     public String swapSchedule(Employee swapMine, Employee swapWith){

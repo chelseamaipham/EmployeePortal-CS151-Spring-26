@@ -3,14 +3,14 @@ import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Main {
     //Where UI/UX will be managed
     //static ArrayList<Employee> empList = new ArrayList<Employee>();
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
-    static HashMap<Integer,Department> deptList = new HashMap<Integer, Department>();
+    static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
+    
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
                 HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");   
@@ -57,6 +57,7 @@ public class Main {
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Employee Menu");
+                System.out.println("----------------");
                 System.out.println("1. Add Employee");
                 System.out.println("2. List Emloyees");
                 System.out.println("3. View Employee Detials");
@@ -290,8 +291,35 @@ public class Main {
                 case "1": // HIRES
                     System.out.println("Enter first name of new employee:");
                     String fn = scanner.nextLine();
+
                     System.out.println("Enter last name of new employee:");
                     String ln = scanner.nextLine();
+
+                    System.out.println("Enter employee ID:");
+                    int ei = Integer.parseInt(scanner.nextLine());
+
+                    System.out.println("Enter hourly rate:");
+                    double hr = Double.parseDouble(scanner.nextLine());
+
+                    System.out.println("Enter hours worked:");
+                    int hw = Integer.parseInt(scanner.nextLine());
+
+                    System.out.println("Enter email:");
+                    String email = scanner.nextLine();
+
+                    System.out.println("Enter phone:");
+                    String phone = scanner.nextLine();
+
+                    System.out.println("Enter department ID to hire into:");
+                    int deptID = Integer.parseInt(scanner.nextLine());
+                    if(!deptList.containsKey(deptID)){
+                        System.out.println("Department not found.");
+                        break;
+                    }
+
+                    HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
+                    empMap.put(ei, newEmp);
+                    recruitment.hireEmployee(newEmp, deptList.get(deptID));
 
                     break;
 
