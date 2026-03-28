@@ -51,6 +51,7 @@ public class Main {
         public static void employeeMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Employee Menu");
+                System.out.println("----------------");
                 System.out.println("1. Add Employee");
                 System.out.println("2. View Emloyees");
                 System.out.println("3. Return to previous Menu");
