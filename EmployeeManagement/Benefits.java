@@ -1,15 +1,21 @@
 package EmployeeManagement;
 public class Benefits {
-    private int employeeID;
+    private Employee employee;
     private String planLevel;
     private String status;
     private int benefitID;
+    private String enrollmentDate;
+    private String expiryDate;
+    private String cancelReason;
 
-    public Benefits(int employeeID, String planLevel, String status, int benefitID){
-        this.employeeID = employeeID;
+    public Benefits(Employee employee, String planLevel, String status, int benefitID, String enrollmentDate, String expiryDate, String cancelReason){
+        this.employee = employee;
         this.planLevel = planLevel;
         this.status = status;
         this.benefitID = benefitID;
+        this.enrollmentDate = enrollmentDate;
+        this.expiryDate = expiryDate;
+        this.cancelReason = cancelReason;
     }
     public String getStatus(){
         return status;
@@ -25,6 +31,50 @@ public class Benefits {
     }
     public int getBenefitID(){
         return benefitID;
+    }
+    public void setBenefitID(int i){
+        benefitID = i;
+    }
+    public String currentBenefits(int benefitID){
+        if(benefitID == 1) {
+            return "Medical Coverage";
+        }
+        if(benefitID == 2) {
+            return "Medical Coverage and Dental Coverage";
+        }
+        if(benefitID == 3){
+            return "Medical Coverage and Dental Coverage";
+        }
+        return "No Benefits";
+    }
+    public String benefitStatus(String status){
+        if(status.equals("Active")){
+            return currentBenefits(benefitID);
+        } else {
+            return "You are not actively covered";
+        }
+    }
+    public String cancelEnrollment(String reason){
+        if(!status.equals("Active")){
+            return "Benefits are inactive";
+        }
+        status = "Canceled";
+        cancelReason = reason;
+
+        return "Benefits canceled: " + reason;
+    }
+
+    public String getEnrollmentDate(){
+        return enrollmentDate;
+    }
+    public void setEnrollmentDate(String e){
+        enrollmentDate = e;
+    }
+    public String getExpiryDate(){
+        return expiryDate;
+    }
+    public void setExpiryDate(String s){
+        expiryDate = s;
     }
 
 }
