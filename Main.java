@@ -3,6 +3,7 @@ import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
+import EmployeeManagement.Benefits;
 import java.util.HashMap;
 
 public class Main {
@@ -10,6 +11,7 @@ public class Main {
     //static ArrayList<Employee> empList = new ArrayList<Employee>();
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
+    static HashMap<Integer, Benefits> benefitsMap = new HashMap<Integer, Benefits>();
     
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
@@ -49,6 +51,10 @@ public class Main {
                         break;
                     case "3": // added recruitmentMenu
                         recruitmentMenu(scanner);
+                        break;
+                    //Someone needs to add case 4
+                    case "5":
+                        benefitsMenu(scanner);
                         break;
                 }
             }
@@ -262,9 +268,9 @@ public class Main {
         }
 
         public static void recruitmentMenu(Scanner scanner) throws Exception {
-            while(true) {
+            while (true) {
                 // RecruitmentMenu Options 
-                
+
                 // Print employee menu options (1-3 + EXIT)
                 // Read user input
                 // Work in progress
@@ -281,116 +287,176 @@ public class Main {
                 System.out.println("Enter Choices 1-6 (or EXIT)");
                 String input = scanner.nextLine();
 
-            if(input.equals("EXIT")){
-                System.out.println("Exiting Program...");
-                System.exit(0);
-                return;
-            }
-
-            switch(input){
-                case "1": // HIRES
-                    System.out.println("Enter first name of new employee:");
-                    String fn = scanner.nextLine();
-
-                    System.out.println("Enter last name of new employee:");
-                    String ln = scanner.nextLine();
-
-                    System.out.println("Enter employee ID:");
-                    int ei = Integer.parseInt(scanner.nextLine());
-
-                    System.out.println("Enter hourly rate:");
-                    double hr = Double.parseDouble(scanner.nextLine());
-
-                    System.out.println("Enter hours worked:");
-                    int hw = Integer.parseInt(scanner.nextLine());
-
-                    System.out.println("Enter email:");
-                    String email = scanner.nextLine();
-
-                    System.out.println("Enter phone:");
-                    String phone = scanner.nextLine();
-
-                    System.out.println("Enter department ID to hire into:");
-                    int deptID = Integer.parseInt(scanner.nextLine());
-                    if(!deptList.containsKey(deptID)){
-                        System.out.println("Department not found.");
-                        break;
-                    }
-
-                    HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
-                    empMap.put(ei, newEmp);
-                    recruitment.hireEmployee(newEmp, deptList.get(deptID));
-
-                    break;
-
-
-                case "2": // FIRES
-                    System.out.println("Select employee to fire:");
-                    // Scanner
-                    System.out.println("Select department to remove from:");
-                    // Scanner
-
-                    // Employee firedEmp = empList.get(fireEmpIndex);                    
-
-                    if(deptList.isEmpty()){
-                        System.out.println("That department has not been found.");
-                        break;
-                    }
-                    break;
-
-
-                case "3": // TRANSFERS
-                    System.out.println("Select employee to transfer:");
-                    // Scanner
-
-                    if(empMap.isEmpty()){
-                        System.out.println("The employee has not been found.");
-                        break;
-                    }
-
-                    System.out.println("Select department to transfer FROM:");
-                    // Scanner
-                    System.out.println("Select department to transfer TO:");
-                    // Scanner
-                    break;
-
-                
-                case "4": // INTERNAL HIRES
-                    if(empMap.isEmpty()){
-                        System.out.println("The employee has not been found.");
-                        break;
-                    }
-                
-                    System.out.println("Select employee for internal hire:");
-                    // Scanner
-                    break;
-
-                
-                case "5": // REFERRALS
-                    if(empMap.isEmpty()){
-                        System.out.println("The employee has not been found.");
-                        break;
-                    }
-                    System.out.println("Select referring employee:");
-                    // Scanner
-                    System.out.println("Enter first name of candidate for position:");
-                    // Scanner
-                    System.out.println("Enter last name of candidate:");
-                    // Scanner 
-                    
-                    if(deptList.isEmpty()){
-                        System.out.println("No departments found.");
-                        break;
-                    }
-                    break;
-
-
-                case "6": // RETURNING
-                    System.out.println("That department has not been found.");
+                if (input.equals("EXIT")) {
+                    System.out.println("Exiting Program...");
+                    System.exit(0);
                     return;
+                }
 
+                switch (input) {
+                    case "1": // HIRES
+                        System.out.println("Enter first name of new employee:");
+                        String fn = scanner.nextLine();
+
+                        System.out.println("Enter last name of new employee:");
+                        String ln = scanner.nextLine();
+
+                        System.out.println("Enter employee ID:");
+                        int ei = Integer.parseInt(scanner.nextLine());
+
+                        System.out.println("Enter hourly rate:");
+                        double hr = Double.parseDouble(scanner.nextLine());
+
+                        System.out.println("Enter hours worked:");
+                        int hw = Integer.parseInt(scanner.nextLine());
+
+                        System.out.println("Enter email:");
+                        String email = scanner.nextLine();
+
+                        System.out.println("Enter phone:");
+                        String phone = scanner.nextLine();
+
+                        System.out.println("Enter department ID to hire into:");
+                        int deptID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(deptID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
+                        empMap.put(ei, newEmp);
+                        recruitment.hireEmployee(newEmp, deptList.get(deptID));
+
+                        break;
+
+
+                    case "2": // FIRES
+                        System.out.println("Select employee to fire:");
+                        // Scanner
+                        System.out.println("Select department to remove from:");
+                        // Scanner
+
+                        // Employee firedEmp = empList.get(fireEmpIndex);
+
+                        if (deptList.isEmpty()) {
+                            System.out.println("That department has not been found.");
+                            break;
+                        }
+                        break;
+
+
+                    case "3": // TRANSFERS
+                        System.out.println("Select employee to transfer:");
+                        // Scanner
+
+                        if (empMap.isEmpty()) {
+                            System.out.println("The employee has not been found.");
+                            break;
+                        }
+
+                        System.out.println("Select department to transfer FROM:");
+                        // Scanner
+                        System.out.println("Select department to transfer TO:");
+                        // Scanner
+                        break;
+
+
+                    case "4": // INTERNAL HIRES
+                        if (empMap.isEmpty()) {
+                            System.out.println("The employee has not been found.");
+                            break;
+                        }
+
+                        System.out.println("Select employee for internal hire:");
+                        // Scanner
+                        break;
+
+
+                    case "5": // REFERRALS
+                        if (empMap.isEmpty()) {
+                            System.out.println("The employee has not been found.");
+                            break;
+                        }
+                        System.out.println("Select referring employee:");
+                        // Scanner
+                        System.out.println("Enter first name of candidate for position:");
+                        // Scanner
+                        System.out.println("Enter last name of candidate:");
+                        // Scanner
+
+                        if (deptList.isEmpty()) {
+                            System.out.println("No departments found.");
+                            break;
+                        }
+                        break;
+
+
+                    case "6": // RETURNING
+                        System.out.println("That department has not been found.");
+                        return;
+
+                }
             }
         }
+            public static void benefitsMenu(Scanner scanner) throws Exception {
+                while(true) {
+                    System.out.println("Benefits Menu");
+                    System.out.println("1. View Current Benefits");
+                    System.out.println("2. View Benefit Status");
+                    System.out.println("3. Cancel Enrollment");
+                    System.out.println("4. Return to previous menu");
+                    System.out.println("Enter choices 1-4 (or EXIT)");
+
+                    String input = scanner.nextLine();
+
+                    if (input.equals("EXIT")) {
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    switch (input) {
+                        case "1":
+                            System.out.println("Enter Employee ID: ");
+                            int employeeID1 = Integer.parseInt(scanner.nextLine());
+
+                            if (benefitsMap.containsKey(employeeID1)) {
+                                Benefits b = benefitsMap.get(employeeID1);
+                                System.out.println("Current Benefits: " + b.currentBenefits(b.getBenefitID()));
+                            } else {
+                                System.out.println("No benefits at this time.");
+                            }
+                            break;
+                        case "2":
+                            System.out.println("Enter Employee ID: ");
+                            int empID1 = Integer.parseInt(scanner.nextLine());
+
+                            if (benefitsMap.containsKey(empID1)) {
+                                Benefits b = benefitsMap.get(empID1);
+                                System.out.println("Benefit Status: " + b.benefitStatus(b.getStatus()));
+                            } else {
+                                System.out.println("No benefits at this time.");
+                            }
+                            break;
+                        case "3":
+                            System.out.println("Enter Employee ID: ");
+                            int employeeID3 = Integer.parseInt(scanner.nextLine());
+                            if (benefitsMap.containsKey(employeeID3)) {
+                                Benefits b = benefitsMap.get(employeeID3);
+                                System.out.println("Reason for Cancellation? ");
+                                String reason = scanner.nextLine();
+                                System.out.println(b.cancelEnrollment(reason));
+                            } else {
+                                System.out.println("No benefits at this time.");
+                            }
+                            break;
+                        case "4":
+                            System.out.println("Returning to previous menu");
+                            return;
+                    }
+                }
+
+
 
         //public static void recruitmentMenu(Scanner scanner) throws Exception {
 
