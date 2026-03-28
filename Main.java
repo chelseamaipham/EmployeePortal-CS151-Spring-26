@@ -10,11 +10,17 @@ public class Main {
     //Where UI/UX will be managed
     //static ArrayList<Employee> empList = new ArrayList<Employee>();
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
-    static ArrayList<Department> deptList = new ArrayList<Department>();
+    static HashMap<Integer,Department> deptList = new HashMap<Integer, Department>();
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
-            Scanner scanner = new Scanner(System.in);
-            String input;
+                HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");   
+                empMap.put(null, initialEmp);
+                HashMap<Integer,Employee> initialHeadCount = new HashMap<Integer,Employee>();
+                initialHeadCount.put(initialEmp.getEmployeeID(), initialEmp);
+                Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000); 
+                deptList.put(initialDept.getDepartmentID(), initialDept);
+                Scanner scanner = new Scanner(System.in);
+                String input;
             while(true) {
                 System.out.println();
                 System.out.println("Main Menu");
@@ -52,9 +58,12 @@ public class Main {
             while(true){
                 System.out.println("Employee Menu");
                 System.out.println("1. Add Employee");
-                System.out.println("2. View Emloyees");
-                System.out.println("3. Return to previous Menu");
-                System.out.println("Enter Choices 1-(TBD) (or EXIT)");
+                System.out.println("2. List Emloyees");
+                System.out.println("3. View Employee Detials");
+                System.out.println("4. Update Contact Info");
+                System.out.println("5. Update Work Info (Rate/Hours)");
+                System.out.println("6. Return to previous Menu");
+                System.out.println("Enter Choices 1-6 (or EXIT)");
                 String input = scanner.nextLine();
     
                 if(input.equals("EXIT")){
@@ -71,15 +80,35 @@ public class Main {
                         String ln = scanner.nextLine();
                         System.out.println("Input employee ID");
                         int ei = scanner.nextInt();
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, 0, 0, 0,"email","(111)123-4567");
-                        empMap.put(ei, newEmp);
+                        System.out.print("Department ID: ");
+                        int di = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Hourly rate: ");
+                        double hr = Double.parseDouble(scanner.nextLine());
+                        System.out.print("Hours worked: ");
+                        int hw = Integer.parseInt(scanner.nextLine());
+                        System.out.print("Email: ");
+                        String email = scanner.nextLine();
+                        System.out.print("Phone: ");
+                        String phone = scanner.nextLine();
+                        HourlyEmployee emp = new HourlyEmployee(fn, ln, ei, di, hr, hw, email, phone);
+                        empMap.put(ei, emp);
+                        if(deptList.containsKey(emp.getDepartmentID())){
+                            deptList.get(emp.getDepartmentID()).addEmployee(emp);
+                        }
+                        System.out.println("Employee added.");
                         break;
 
                     case "2":
-                        System.out.println("What Employee do you want to view in more detail?");
+                        if(empMap.isEmpty()){
+                            System.out.println("No employees found.");
+                            break;
+                        }
                         for(Integer ID : empMap.keySet()){
                             System.out.println(ID + ": " + empMap.get(ID).getFullName());
                         }
+                        break;
+                    case "3":
+                        System.out.println("Enter Employee ID: ");
                         input = scanner.nextLine();
                         if(input.equals("EXIT")){
                             System.out.println("Exiting Program...");
@@ -91,9 +120,54 @@ public class Main {
                             Employee selectedEmployee = empMap.get(intInput);
                             System.out.println(selectedEmployee.toString());
                             break;
+                        } else {
+                            System.out.println("Employee not found.");
                         }
                         break;
-                    case "3":
+                    case "4":
+                        System.out.println("Enter Employee ID: ");
+                        input = scanner.nextLine();
+                        if(input.equals("EXIT")){
+                            System.out.println("Exiting Program...");
+                            System.exit(0);
+                            return;
+                        }
+                        intInput = Integer.parseInt(input);
+                        if(empMap.containsKey(intInput)){
+                            Employee selectedEmployee = empMap.get(intInput);
+                            System.out.println("New Email: ");
+                            String newEmail = scanner.nextLine();
+                            System.out.println("New Phone: ");
+                            String newPhone = scanner.nextLine();
+                            selectedEmployee.updateContactInfo(newEmail, newPhone);
+                            System.out.println("Contact info updated.");
+                        }else{
+                            System.out.println("Employee not found.");
+                        }
+                        break;
+
+                    case "5":
+                        System.out.println("Enter Employee ID: ");
+                        input = scanner.nextLine();
+                        if(input.equals("EXIT")){
+                            System.out.println("Exiting Program...");
+                            System.exit(0);
+                            return;
+                        }
+                        intInput = Integer.parseInt(input);
+                        if(empMap.containsKey(intInput)){
+                            HourlyEmployee e = (HourlyEmployee) empMap.get(intInput);
+                            System.out.println("New hourly rate: ");
+                            e.setRate(Double.parseDouble(scanner.nextLine()));
+                            System.out.println("New hours worked: ");
+                            e.setHW(Integer.parseInt(scanner.nextLine()));
+                            System.out.println("Work info updated.");
+                        }else{
+                            System.out.println("Employee not found.");
+                        }
+                        break;
+
+                    case "6":
                         System.out.println("Returning to previous menu");
                         return;
                     default:
@@ -105,7 +179,84 @@ public class Main {
         public static void departmentMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Department Menu");
-                System.out.println("1. ");
+                System.out.println("1. Add Department");
+                System.out.println("2. View Deparments");
+                System.out.println("3. View Department Details");
+                System.out.println("4. Set Budget");
+                System.out.println("5. Return to previous menu");
+                System.out.println("Enter choices 1-5 (or EXIT)");
+
+                String input = scanner.nextLine();
+    
+                if(input.equals("EXIT")){
+                    System.out.println("Exiting Program...");
+                    System.exit(0);
+                    return;
+                }
+                switch (input){
+                    case "1":
+                        System.out.println("Input parameters for department: ");
+                        System.out.println("Input department name: ");
+                        String dn = scanner.nextLine();
+                        System.out.println("Input department ID: ");
+                        int dID = scanner.nextInt();
+                        System.out.println("Input starting budget: ");
+                        double b = scanner.nextDouble();
+                        HashMap<Integer, Employee> initialEmp = new HashMap<Integer,Employee>();
+                        Department newDept = new Department(dID, dn, initialEmp, b);
+                        deptList.put(dID, newDept);
+                        System.out.println("Department added.");
+                        break;
+                    case "2":
+                        if(deptList.isEmpty()){
+                            System.out.println("No Departments");
+                            break;
+                        }
+                        for(Integer ID: deptList.keySet()){
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+                        break;
+                    case "3":
+                        System.out.println("Enter Department ID: ");
+                        input = scanner.nextLine();
+                        if(input.equals("EXIT")){
+                            System.out.println("Exiting Program...");
+                            System.exit(0);
+                            return;
+                        }
+                        Integer intInput = Integer.parseInt(input);
+                        if(deptList.containsKey(intInput)){
+                            Department selectedDepartment = deptList.get(intInput);
+                            System.out.println(selectedDepartment.toString());
+                            break;
+                        } else {
+                            System.out.println("Department not found.");
+                        }
+                        break;
+                    case "4":
+                        System.out.println("Enter Department ID: ");
+                        input = scanner.nextLine();
+                        if(input.equals("EXIT")){
+                            System.out.println("Exiting Program...");
+                            System.exit(0);
+                            return;
+                        }
+                        intInput = Integer.parseInt(input);
+                        if(deptList.containsKey(intInput)){
+                            Department d = deptList.get(intInput);
+                            System.out.println("New budget: ");
+                            d.setBudget(Double.parseDouble(scanner.nextLine()));
+                            System.out.println("Department budget updated.");
+                        }else{
+                            System.out.println("Department not found.");
+                        }
+                        break;    
+                    case "5":
+                        System.out.println("Returning to previous menu");
+                        return;
+                    default:
+                        System.out.println("Invalid response");
+                }
             }
         }
 
