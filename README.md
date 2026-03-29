@@ -29,7 +29,7 @@ An Employee Portal used by HR and workers in business enterprises.
 ## Usage
 
 ## Contributions
-- Addison Schleigh: Department and HourlyEmployee
+- Addison Schleigh: Employee, Department and HourlyEmployee
   - Interface design
 - Shannon Lo: Recruitment, Schedule, and Payroll
   - UML Diagram
