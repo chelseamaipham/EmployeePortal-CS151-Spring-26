@@ -8,13 +8,10 @@ import EmployeeManagement.HourlyEmployee;
  
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
-
 public class test_Schedule {
 
     private HourlyEmployee he1;
     private HourlyEmployee he2;
-
 
     @BeforeEach
     public void setup() {
@@ -29,10 +26,8 @@ public class test_Schedule {
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
+
         assertEquals(0, he1.getSchedule().getTotalHours());
     }
-
-
-
 
 }
