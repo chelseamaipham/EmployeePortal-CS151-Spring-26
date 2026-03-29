@@ -49,7 +49,7 @@ public class Main {
                     case "2":
                         departmentMenu(scanner);
                         break;
-                    case "3": // added recruitmentMenu
+                    case "3":
                         recruitmentMenu(scanner);
                         break;
                     //Someone needs to add case 4
@@ -186,6 +186,7 @@ public class Main {
         public static void departmentMenu(Scanner scanner) throws Exception {
             while(true){
                 System.out.println("Department Menu");
+                System.out.println("----------------");
                 System.out.println("1. Add Department");
                 System.out.println("2. View Deparments");
                 System.out.println("3. View Department Details");
@@ -269,12 +270,6 @@ public class Main {
 
         public static void recruitmentMenu(Scanner scanner) throws Exception {
             while (true) {
-                // RecruitmentMenu Options 
-
-                // Print employee menu options (1-3 + EXIT)
-                // Read user input
-                // Work in progress
-
                 System.out.println();
                 System.out.println("Recruitment Menu");
                 System.out.println("----------------");
@@ -293,7 +288,7 @@ public class Main {
                     return;
                 }
 
-                switch (input) {
+                switch(input){
                     case "1": // HIRES
                         System.out.println("Enter first name of new employee:");
                         String fn = scanner.nextLine();
@@ -318,46 +313,109 @@ public class Main {
 
                         System.out.println("Enter department ID to hire into:");
                         int deptID = Integer.parseInt(scanner.nextLine());
-                        if (!deptList.containsKey(deptID)) {
+                        if(!deptList.containsKey(deptID)){
                             System.out.println("Department not found.");
                             break;
                         }
 
-                        HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
-                        empMap.put(ei, newEmp);
-                        recruitment.hireEmployee(newEmp, deptList.get(deptID));
+                            HourlyEmployee newEmp = new HourlyEmployee(fn, ln, ei, deptID, hr, hw, email, phone);
+                            empMap.put(ei, newEmp);
+                            recruitment.hireEmployee(newEmp, deptList.get(deptID));
+                            System.out.println("Employee: " + newEmp.getFullName() + ", has been hired.");
 
                         break;
 
 
                     case "2": // FIRES
-                        System.out.println("Select employee to fire:");
-                        // Scanner
-                        System.out.println("Select department to remove from:");
-                        // Scanner
-
-                        // Employee firedEmp = empList.get(fireEmpIndex);
 
                         if (deptList.isEmpty()) {
                             System.out.println("That department has not been found.");
                             break;
                         }
+
+                        if (empMap.isEmpty()) {
+                            System.out.println("No employees found.");
+                            break;
+                        }
+
+                        for (Integer ID : empMap.keySet()) {
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                        }
+
+                        System.out.println("Select employee to fire:");
+                        int fireEmpID = Integer.parseInt(scanner.nextLine());
+                        if (!empMap.containsKey(fireEmpID)) {
+                            System.out.println("Employee not found.");
+                            break;
+                        }
+                        
+                        Employee firedEmp = empMap.get(fireEmpID);
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+
+                        System.out.println("Select department to remove from:");
+                        int fireDeptID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(fireDeptID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        recruitment.fireEmployee(firedEmp, deptList.get(fireDeptID));
+                        empMap.remove(fireEmpID);
+                        System.out.println(firedEmp.getFullName() + " has been removed.");
                         break;
 
 
                     case "3": // TRANSFERS
-                        System.out.println("Select employee to transfer:");
-                        // Scanner
-
+                    
                         if (empMap.isEmpty()) {
                             System.out.println("The employee has not been found.");
                             break;
                         }
+                        
+                        for (Integer ID : empMap.keySet()) {
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                        }
+
+                        System.out.println("Select employee to transfer:");
+                        int transferEmpID = Integer.parseInt(scanner.nextLine());
+                        if (!empMap.containsKey(transferEmpID)) {
+                            System.out.println("Employee not found.");
+                            break;
+                        }
+
+                        Employee transferEmp = empMap.get(transferEmpID);
+
+                        if (deptList.isEmpty()) {
+                            System.out.println("No departments found.");
+                            break;
+                        }
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
 
                         System.out.println("Select department to transfer FROM:");
-                        // Scanner
+                        int fromDeptID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(fromDeptID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+
+
                         System.out.println("Select department to transfer TO:");
-                        // Scanner
+                        int toDeptID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(toDeptID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+                        recruitment.transferEmployee(transferEmp, deptList.get(fromDeptID), deptList.get(toDeptID));
                         break;
 
 
@@ -367,8 +425,47 @@ public class Main {
                             break;
                         }
 
+                        for (Integer ID : empMap.keySet()) {
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                        }
+                        
                         System.out.println("Select employee for internal hire:");
-                        // Scanner
+                        int internalEmpID = Integer.parseInt(scanner.nextLine());
+                        if (!empMap.containsKey(internalEmpID)) {
+                            System.out.println("Employee not found.");
+                            break;
+                        }
+
+                        Employee internalEmp = empMap.get(internalEmpID);                
+                        if (deptList.isEmpty()) {
+                            System.out.println("No departments found.");
+                            break;
+                        }
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+
+                        System.out.println("Enter department ID to move FROM:");
+                        int internalFromID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(internalFromID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+
+                        System.out.println("Enter department ID to move TO:");
+                        int internalToID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(internalToID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        recruitment.internalHire(internalEmp, deptList.get(internalFromID), deptList.get(internalToID));
+                        System.out.println(internalEmp.getFullName() + " internally hired successfully.");
                         break;
 
 
@@ -377,23 +474,62 @@ public class Main {
                             System.out.println("The employee has not been found.");
                             break;
                         }
+                        
+                        for (Integer ID : empMap.keySet()) {
+                            System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                        }
+
                         System.out.println("Select referring employee:");
-                        // Scanner
+                        int referrerID = Integer.parseInt(scanner.nextLine());
+                        if (!empMap.containsKey(referrerID)) {
+                            System.out.println("Employee not found.");
+                            break;
+                        }
+                        Employee referrer = empMap.get(referrerID);
+
                         System.out.println("Enter first name of candidate for position:");
-                        // Scanner
+                        String cfn = scanner.nextLine();
                         System.out.println("Enter last name of candidate:");
-                        // Scanner
+                        String cln = scanner.nextLine();
+                        System.out.println("Enter candidate employee ID:");
+                        int cID = Integer.parseInt(scanner.nextLine());
+                        System.out.println("Enter candidate hourly rate:");
+                        double chr = Double.parseDouble(scanner.nextLine());
+                        System.out.println("Enter candidate email:");
+                        String cemail = scanner.nextLine();
+                        System.out.println("Enter candidate phone:");
+                        String cphone = scanner.nextLine();
 
                         if (deptList.isEmpty()) {
                             System.out.println("No departments found.");
                             break;
                         }
+
+                        for (Integer ID : deptList.keySet()) {
+                            System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                        }
+
+                        System.out.println("Enter department ID for candidate:");
+                        int refDeptID = Integer.parseInt(scanner.nextLine());
+                        if (!deptList.containsKey(refDeptID)) {
+                            System.out.println("Department not found.");
+                            break;
+                        }
+
+                        HourlyEmployee candidate = new HourlyEmployee(cfn, cln, cID, refDeptID, chr, 0, cemail, cphone);
+                        recruitment.referral(referrer, candidate, deptList.get(refDeptID));
+                        empMap.put(cID, candidate);
+                        System.out.println(referrer.getFullName() + " successfully referred " + candidate.getFullName() + ".");
+                        
                         break;
 
 
                     case "6": // RETURNING
-                        System.out.println("That department has not been found.");
+                        System.out.println("Returning to previous menu.");
                         return;
+                                
+                    default:
+                        System.out.println("Invalid response.");
 
                 }
             }
@@ -401,6 +537,7 @@ public class Main {
             public static void benefitsMenu(Scanner scanner) throws Exception {
                 while(true) {
                     System.out.println("Benefits Menu");
+                    System.out.println("----------------");
                     System.out.println("1. View Current Benefits");
                     System.out.println("2. View Benefit Status");
                     System.out.println("3. Cancel Enrollment");
