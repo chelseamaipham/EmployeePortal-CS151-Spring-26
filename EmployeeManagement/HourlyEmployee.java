@@ -37,6 +37,7 @@ public class HourlyEmployee extends Employee{
         if(hoursWorked > 40){
             return hourlyRate*hoursWorked*0.05;
         }
+        System.out.println("No bonus recieved");
         return 0;
     }
 
