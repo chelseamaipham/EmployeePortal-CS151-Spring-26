@@ -65,7 +65,7 @@ public class test_Payroll {
 
         payroll = new Payroll();
 
-        assertEquals("John Doe", he.getFullName());
+        assertEquals("Shannon Lo", he.getFullName());
     }
 
 
