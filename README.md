@@ -14,7 +14,7 @@ An Employee Portal used by HR and workers in business enterprises.
 - `Recruitment`: Keeps track of new hires and open positions
 
 
-  
+---
 ## Design
 
 ### Navigation
@@ -26,7 +26,90 @@ An Employee Portal used by HR and workers in business enterprises.
 
 ## Installation Instructions
 
+
 ## Usage
+
+This program is an Employee Portal used through your terminal. You interact with it by typing the numbers that select options from the different menus and sub-menus.
+
+### Starting the Program
+- Run the `Main` class.
+- The main menu will appear with options numbered 1 through 7.
+- Type a number and press Enter to choose an option.
+
+
+
+#### Main Menu
+
+1. Employee  
+2. Department  
+3. Recruitment  
+4. Payroll  
+5. Benefits  
+6. Leave Request  
+7. Schedule  
+
+
+#### Employee Menu
+1. Add a new employee  
+2. List all employees  
+3. View employee details by ID  
+4. Update contact information  
+5. Update work information (rate and hours)  
+6. Return to previous menu
+   
+
+#### Department Menu
+1. Add a department  
+2. View all departments  
+3. View department details  
+4. Set department budget  
+5. Return to previous menu  
+
+
+#### Recruitment Menu
+1. Hire an employee  
+2. Fire an employee  
+3. Transfer an employee  
+4. Internal hire  
+5. Refer a candidate  
+6. Return to previous menu  
+
+
+#### Payroll Menu
+1. View wage status  
+2. Set or view pay frequency  
+3. Request pay stub  
+4. Generate payroll report  
+5. View projected hours  
+6. Apply bonus pay  
+7. Return to previous menu  
+
+
+#### Benefits Menu
+1. View current benefits  
+2. View benefit status  
+3. Cancel enrollment  
+4. Return to previous menu
+
+
+#### Leave Request Menu
+1. Submit leave request  
+2. Check approval status  
+3. View request status  
+4. Approve leave  
+5. Reject leave  
+6. View leave reason  
+7. View PTO hours  
+8. View number of leave days  
+9. Return to previous menu  
+
+#### Schedule Menu
+1. View employee schedule  
+2. View total hours  
+3. Swap schedules  
+4. Return to previous menu 
+
+
 
 ## Contributions
 - Addison Schleigh: Employee, Department and HourlyEmployee
