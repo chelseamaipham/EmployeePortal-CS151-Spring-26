@@ -1,6 +1,6 @@
 package EmployeeManagement;
 public class HourlyEmployee extends Employee{
-    static int count;
+    static int count = 0;
     static int MAX_INSTANCE = 100;
     private double hourlyRate;
     private int hoursWorked;

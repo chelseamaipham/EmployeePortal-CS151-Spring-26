@@ -18,7 +18,7 @@ public class test_Department {
     @Test
     public void test_name() throws Exception{
         Department.resetCount();
-        HourlyEmployee he = new HourlyEmployee(null, null, 0, 0, 0, 0,null,null);
+        HourlyEmployee he = new HourlyEmployee(null, null, 1234, 5678, 0, 0,null,null);
         HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
         empList.put(he.getEmployeeID(), he);
         Department dept = new Department(1234,"Accounting", empList, 80000);
@@ -28,7 +28,7 @@ public class test_Department {
 
     @Test
     public void test_addEmployee() throws Exception{
-        HourlyEmployee he = new HourlyEmployee("John", "Doe", 0, 0, 0, 0, null, null);
+        HourlyEmployee he = new HourlyEmployee("John", "Doe", 1234, 5678, 0, 0, null, null);
         HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
         Department dept = new Department(123, null, empList, 0);
         dept.addEmployee(he);
@@ -38,7 +38,7 @@ public class test_Department {
     @Test
     public void test_removeEmployee() throws Exception{
         Department.resetCount();
-        HourlyEmployee he = new HourlyEmployee(null, null, 0, 0, 0, 0,null,null);
+        HourlyEmployee he = new HourlyEmployee(null, null, 1234, 5678, 0, 0,null,null);
         HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
         empList.put(he.getEmployeeID(),he);
         Department dept = new Department(123, null, empList, 0);
