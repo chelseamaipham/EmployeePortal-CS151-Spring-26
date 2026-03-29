@@ -16,7 +16,7 @@ public class Department {
 
     private int departmentID;
     private String departmentName;
-    static int count;
+    static int count = 0;
     private static int MAX_INSTANCE = 100;
 
     // public ArrayList<Employee> headCount;
