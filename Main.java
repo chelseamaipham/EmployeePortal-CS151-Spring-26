@@ -5,21 +5,23 @@ import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
 import EmployeeManagement.Benefits;
 import EmployeeManagement.LeaveRequest;
+import EmployeeManagement.Schedule;
 import java.util.HashMap;
 
 public class Main {
     //Where UI/UX will be managed
-    //static ArrayList<Employee> empList = new ArrayList<Employee>();
+
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
     static HashMap<Integer, Benefits> benefitsMap = new HashMap<Integer, Benefits>();
     static HashMap<Integer, LeaveRequest> leaveRequestMap = new HashMap<Integer, LeaveRequest>();
+    static HashMap<Integer, Schedule> scheduleMap = new HashMap<Integer, Schedule>();
 
     static Recruitment recruitment = new Recruitment();
 
     public static void main(String[] args) throws Exception {
         HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");
-        empMap.put(null, initialEmp);
+        empMap.put(1234, initialEmp);
         HashMap<Integer, Employee> initialHeadCount = new HashMap<Integer, Employee>();
         initialHeadCount.put(initialEmp.getEmployeeID(), initialEmp);
         Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000);
@@ -28,15 +30,19 @@ public class Main {
         String input;
         while (true) {
             System.out.println();
-            System.out.println("Main Menu");
-            System.out.println("----------------");
-            System.out.println("1. Employee");
-            System.out.println("2. Department");
-            System.out.println("3. Recruitment");
-            System.out.println("4. Payroll");
-            System.out.println("5. Benefits");
-            System.out.println("6. Leave Request");
-            System.out.println("Enter a choice: 1-6 (or EXIT)");
+            System.out.println("||==============================||");
+            System.out.println("||         MAIN  MENU           ||");
+            System.out.println("||==============================||");
+            System.out.println("||  1.  Employee                ||");
+            System.out.println("||  2.  Department              ||");
+            System.out.println("||  3.  Recruitment             ||");
+            System.out.println("||  4.  Payroll                 ||");
+            System.out.println("||  5.  Benefits                ||");
+            System.out.println("||  6.  Leave Request           ||");
+            System.out.println("||  7.  Schedule                ||");
+            System.out.println("||==============================||");
+            System.out.println("||  Enter 1-7   or   EXIT       ||");
+            System.out.println("||==============================||");
             input = scanner.nextLine();
 
             if (input.equals("EXIT")) {
@@ -61,21 +67,28 @@ public class Main {
                     break;
                 case "6":
                     leaveRequestMenu(scanner);
+                case "7":
+                    schedulingMenu(scanner);
+                    break;    
             }
         }
     }
 
     public static void employeeMenu(Scanner scanner) throws Exception {
         while (true) {
-            System.out.println("Employee Menu");
-            System.out.println("----------------");
-            System.out.println("1. Add Employee");
-            System.out.println("2. List Emloyees");
-            System.out.println("3. View Employee Detials");
-            System.out.println("4. Update Contact Info");
-            System.out.println("5. Update Work Info (Rate/Hours)");
-            System.out.println("6. Return to previous Menu");
-            System.out.println("Enter Choices 1-6 (or EXIT)");
+            System.out.println();
+            System.out.println("||======================================||");
+            System.out.println("||           EMPLOYEE  MENU             ||");
+            System.out.println("||======================================||");
+            System.out.println("||  1.  Add Employee                    ||");
+            System.out.println("||  2.  List Employees                  ||");
+            System.out.println("||  3.  View Employee Details           ||");
+            System.out.println("||  4.  Update Contact Info             ||");
+            System.out.println("||  5.  Update Work Info (Rate/Hours)   ||");
+            System.out.println("||  6.  Return to Previous Menu         ||");
+            System.out.println("||======================================||");
+            System.out.println("||  Enter 1-6   or   EXIT               ||");
+            System.out.println("||======================================||");
             String input = scanner.nextLine();
 
             if (input.equals("EXIT")) {
@@ -85,13 +98,13 @@ public class Main {
             }
             switch (input) {
                 case "1":
-                    System.out.println("Input paramters for Hourly Employee:");
-                    System.out.println("Input first name");
+                    System.out.println("Input parameters for Hourly Employee:");
+                    System.out.println("Input first name: ");
                     String fn = scanner.nextLine();
-                    System.out.println("Input last name:");
+                    System.out.println("Input last name: ");
                     String ln = scanner.nextLine();
-                    System.out.println("Input employee ID");
-                    int ei = scanner.nextInt();
+                    System.out.println("Input employee ID: ");
+                    int ei = Integer.parseInt(scanner.nextLine());
                     System.out.print("Department ID: ");
                     int di = Integer.parseInt(scanner.nextLine());
                     System.out.print("Hourly rate: ");
@@ -190,15 +203,18 @@ public class Main {
 
     public static void departmentMenu(Scanner scanner) throws Exception {
         while (true) {
-            System.out.println("Department Menu");
-            System.out.println("----------------");
-            System.out.println("1. Add Department");
-            System.out.println("2. View Deparments");
-            System.out.println("3. View Department Details");
-            System.out.println("4. Set Budget");
-            System.out.println("5. Return to previous menu");
-            System.out.println("Enter choices 1-5 (or EXIT)");
-
+            System.out.println();
+            System.out.println("||==================================||");
+            System.out.println("||         DEPARTMENT  MENU         ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1.  Add Department              ||");
+            System.out.println("||  2.  View Departments            ||");
+            System.out.println("||  3.  View Department Details     ||");
+            System.out.println("||  4.  Set Budget                  ||");
+            System.out.println("||  5.  Return to Previous Menu     ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-5   or   EXIT           ||");
+            System.out.println("||==================================||");
             String input = scanner.nextLine();
 
             if (input.equals("EXIT")) {
@@ -212,7 +228,7 @@ public class Main {
                     System.out.println("Input department name: ");
                     String dn = scanner.nextLine();
                     System.out.println("Input department ID: ");
-                    int dID = scanner.nextInt();
+                    int dID = Integer.parseInt(scanner.nextLine());
                     System.out.println("Input starting budget: ");
                     double b = scanner.nextDouble();
                     HashMap<Integer, Employee> initialEmp = new HashMap<Integer, Employee>();
@@ -265,7 +281,7 @@ public class Main {
                     }
                     break;
                 case "5":
-                    System.out.println("Returning to previous menu");
+                    System.out.println("Returning to previous menu.");
                     return;
                 default:
                     System.out.println("Invalid response");
@@ -276,15 +292,18 @@ public class Main {
     public static void recruitmentMenu(Scanner scanner) throws Exception {
         while (true) {
             System.out.println();
-            System.out.println("Recruitment Menu");
-            System.out.println("----------------");
-            System.out.println("1. Hire Employee");
-            System.out.println("2. Fire Employee");
-            System.out.println("3. Transfer Employee");
-            System.out.println("4. Internal Hire");
-            System.out.println("5. Referral");
-            System.out.println("6. Return to previous menu");
-            System.out.println("Enter Choices 1-6 (or EXIT)");
+            System.out.println("||==================================||");
+            System.out.println("||        RECRUITMENT  MENU         ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1.  Hire Employee               ||");
+            System.out.println("||  2.  Fire Employee               ||");
+            System.out.println("||  3.  Transfer Employee           ||");
+            System.out.println("||  4.  Internal Hire               ||");
+            System.out.println("||  5.  Referral                    ||");
+            System.out.println("||  6.  Return to Previous Menu     ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-6   or   EXIT           ||");
+            System.out.println("||==================================||");
             String input = scanner.nextLine();
 
             if (input.equals("EXIT")) {
@@ -542,13 +561,17 @@ public class Main {
 
     public static void benefitsMenu(Scanner scanner) throws Exception {
         while (true) {
-            System.out.println("Benefits Menu");
-            System.out.println("----------------");
-            System.out.println("1. View Current Benefits");
-            System.out.println("2. View Benefit Status");
-            System.out.println("3. Cancel Enrollment");
-            System.out.println("4. Return to previous menu");
-            System.out.println("Enter choices 1-4 (or EXIT)");
+            System.out.println();
+            System.out.println("||==================================||");
+            System.out.println("||           BENEFITS MENU          ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1. View Current Benefits        ||");
+            System.out.println("||  2. View Benefit Status          ||");
+            System.out.println("||  3. Cancel Enrollment            ||");
+            System.out.println("||  4. Return to previous menu      ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-4   or   EXIT           ||");
+            System.out.println("||==================================||");
 
             String input = scanner.nextLine();
 
@@ -602,16 +625,23 @@ public class Main {
 
     public static void leaveRequestMenu(Scanner scanner) throws Exception {
         while (true) {
-            System.out.println("Leave Request Menu");
-            System.out.println("1. Submit Leave Request");
-            System.out.println("2. Check Approval Status");
-            System.out.println("3. View Request Status");
-            System.out.println("4. Approve Leave");
-            System.out.println("5. Reject Leave");
-            System.out.println("6. View Reason for Leave");
-            System.out.println("7. View Hours Left of PTO");
-            System.out.println("8. View Number of Days for Leave");
-            System.out.println("9. Return to Previous Menu");
+            
+            System.out.println();
+            System.out.println("||==================================||");
+            System.out.println("||        LEAVE REQUEST MENU        ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1. Submit Leave Request         ||");
+            System.out.println("||  2. Check Approval Status        ||");
+            System.out.println("||  3. View Request Status          ||");
+            System.out.println("||  4. Approve Leave                ||");
+            System.out.println("||  5. Reject Leave                 ||");
+            System.out.println("||  6. View Reason for Leave        ||");
+            System.out.println("||  7. View Hours Left of PTO       ||");
+            System.out.println("||  8. View Number of Days of Leave ||");
+            System.out.println("||  9. Return to Previous Menu      ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-9   or   EXIT           ||");
+            System.out.println("||==================================||");
 
 
             String input = scanner.nextLine();
@@ -724,12 +754,113 @@ public class Main {
                     break;
 
                 case "9":
-                    System.out.println("Returning to previous menu");
+                    System.out.println("Returning to previous menu.");
                     return;
 
 
                 //public static void recruitmentMenu(Scanner scanner) throws Exception {
 
+            }
+        }
+    }
+
+    public static void schedulingMenu(Scanner scanner) throws Exception {
+        while(true) {
+            System.out.println();
+            System.out.println("||==================================||");
+            System.out.println("||          SCHEDULE  MENU          ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1.  View Employee Schedule      ||");
+            System.out.println("||  2.  View Total Hours            ||");
+            System.out.println("||  3.  Swap Schedules              ||");
+            System.out.println("||  4.  Return to Previous Menu     ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-4   or   EXIT           ||");
+            System.out.println("||==================================||");
+            String input = scanner.nextLine();
+
+
+            if(input.equals("EXIT")){
+                System.out.println("Exiting Program...");
+                System.exit(0);
+                return;
+            }
+ 
+            switch(input){
+                case "1": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+                    Integer intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        Employee e = empMap.get(intInput);
+                        System.out.println("--- Schedule for " + e.getFullName() + " ---");
+                        System.out.println(e.getSchedule().currentSchedule());
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "2": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        Employee e = empMap.get(intInput);
+                        System.out.println("--- Total Hours for " + e.getFullName() + " ---");
+                        System.out.println("Total scheduled hours: " + e.getSchedule().getTotalHours());
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "3":
+                    System.out.print("Enter Employee ID to swap FROM: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+                    intInput = Integer.parseInt(input);
+                    if(!empMap.containsKey(intInput)){
+                        System.out.println("Employee not found.");
+                        break;
+                    }
+                    Employee swapFrom = empMap.get(intInput);
+ 
+                    System.out.print("Enter Employee ID to swap WITH: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+                    Integer intInput2 = Integer.parseInt(input);
+                    if(!empMap.containsKey(intInput2)){
+                        System.out.println("Employee not found.");
+                        break;
+                    }
+                    Employee swapWith = empMap.get(intInput2);
+ 
+                    System.out.println(swapFrom.getSchedule().swapSchedule(swapFrom, swapWith));
+                    break;
+ 
+                case "4":
+                    System.out.println("Returning to previous menu...");
+                    return;
+ 
+                default:
+                    System.out.println("Invalid response. Please enter 1-4 or EXIT.");
             }
         }
     }

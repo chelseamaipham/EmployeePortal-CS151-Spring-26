@@ -98,9 +98,9 @@ public class Department {
 
     @Override
     public String toString() {
-        return "Department= " + this.departmentID +
-         "\nDepartment Name= " + this.departmentName +
-          "\nBudget =" + this.budget +
+        return "Department: " + this.departmentID +
+         "\nDepartment Name: " + this.departmentName +
+          "\nBudget: " + this.budget +
           "\nNumber of Employees in Department: " + this.getNumInDept() +
            "\n Head Count: " + this.getEmployeeList();
     }
