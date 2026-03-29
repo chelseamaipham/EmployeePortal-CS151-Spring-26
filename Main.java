@@ -695,7 +695,7 @@ public class Main {
 
                     if (leaveRequestMap.containsKey(employeeID4)) {
                         LeaveRequest leaveR = leaveRequestMap.get(employeeID4);
-                        leaveR.approveLeave(leaveR.requestStatus());
+                        leaveR.approveLeave();
                         System.out.println("Leave Approved.");
                     } else {
                         System.out.println("Leave request not found.");
@@ -708,7 +708,7 @@ public class Main {
 
                     if (leaveRequestMap.containsKey(employeeID5)) {
                         LeaveRequest leaveR = leaveRequestMap.get(employeeID5);
-                        leaveR.rejectLeave(leaveR.requestStatus());
+                        leaveR.rejectLeave();
                         System.out.println("Leave Rejected.");
                     } else {
                         System.out.println("Leave request not found.");
