@@ -3,6 +3,7 @@ import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Employee;
 import EmployeeManagement.Recruitment;
 import EmployeeManagement.Department;
+import EmployeeManagement.Benefits;
 import java.util.HashMap;
 
 public class Main {
@@ -10,6 +11,7 @@ public class Main {
     //static ArrayList<Employee> empList = new ArrayList<Employee>();
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
+    static HashMap<Integer, Benefits> benefitsMap = new HashMap<Integer, Benefits>();
     
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
@@ -49,6 +51,10 @@ public class Main {
                         break;
                     case "3":
                         recruitmentMenu(scanner);
+                        break;
+                    //Someone needs to add case 4
+                    case "5":
+                        benefitsMenu(scanner);
                         break;
                 }
             }
@@ -276,7 +282,7 @@ public class Main {
                 System.out.println("Enter Choices 1-6 (or EXIT)");
                 String input = scanner.nextLine();
 
-                if(input.equals("EXIT")){
+                if (input.equals("EXIT")) {
                     System.out.println("Exiting Program...");
                     System.exit(0);
                     return;
