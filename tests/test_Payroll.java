@@ -35,5 +35,39 @@ public class test_Payroll {
         payroll = new Payroll();
         assertEquals("$800.00", he.getPay());
     }
+
+
+    @Test
+    public void testRequestPayStub() {
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("Shannon", "Lo", 8888, 0270, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        payroll = new Payroll();
+
+        assertEquals(8888, he.getEmployeeID());
+        assertEquals("Hourly Employee", he.getEmploymentType());
+        assertEquals("$800.00", he.getPay());
+    }
+
+
+    @Test
+    public void testPayFrequency() {
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("Shannon", "Lo", 8888, 5678, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        payroll = new Payroll();
+
+        assertEquals("John Doe", he.getFullName());
+    }
+
+
     
 }

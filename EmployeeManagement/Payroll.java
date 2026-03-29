@@ -13,8 +13,8 @@ public class Payroll {
 
 
     public void requestPayStub(Employee e) {
-        System.out.println("Pay Stub generated for: " + e.getFullName());
-        System.out.println("__________________________________________________________");
+        System.out.println("|| Pay Stub generated for: " + e.getFullName() + "              ||");
+        System.out.println("||===========================================================||");
         System.out.println("Employee ID: " + e.employeeID);
         System.out.println("Employment type: " + e.getEmploymentType());
         System.out.println("Earnings: " + e.getPay());
