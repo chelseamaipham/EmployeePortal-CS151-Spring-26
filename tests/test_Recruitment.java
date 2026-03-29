@@ -36,6 +36,9 @@ public class test_Recruitment {
         deptB = new Department(2, "Marketing", headCountB, 60000);
     }
 
+
+    // hireEmployee tests
+
     @Test
     public void testHire_employeeShowsUpInDepartment() {
         recruitment.hireEmployee(emp2, deptB);
@@ -55,4 +58,37 @@ public class test_Recruitment {
             recruitment.hireEmployee(null, deptA);
         });
     }
+    
+
+    // fireEmployee tests
+
+    @Test
+    public void testFire_employeeNoLongerInDepartment() {
+        recruitment.fireEmployee(emp1, deptA);
+        assertFalse(deptA.headCount.containsValue(emp1));
+    }
+
+    @Test
+    public void testFire_departmentSizeDecreasesBy1() {
+        int before = deptA.getNumInDept();
+        recruitment.fireEmployee(emp1, deptA);
+        assertEquals(before - 1, deptA.getNumInDept());
+    }
+
+    @Test
+    public void testFire_nullEmployee_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.fireEmployee(null, deptA);
+        });
+    }
+
+    @Test
+    public void testFire_nullDepartment_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.fireEmployee(emp1, null);
+        });
+    }
+
+
+
 }
