@@ -1,6 +1,6 @@
 package EmployeeManagement;
 
-public class LeaveRequest {
+public class LeaveRequest implements Reportable, Approver {
     private int requestID;
     private String status;
     private String leaveType;
@@ -71,5 +71,58 @@ public class LeaveRequest {
     public String leaveReason(String reason){
         this.reason = reason;
         return this.reason;
+    }
+
+    @Override
+    public boolean approveRequest(Employee e, String requestType) {
+        if (e.equals(employee) && "leave".equalsIgnoreCase(requestType) && "Pending".equals(status)) {
+            approveLeave();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean rejectRequest(Employee e, String requestType) {
+        if (e.equals(employee) && "leave".equalsIgnoreCase(requestType) && "Pending".equals(status)) {
+            rejectLeave();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String pendingRequests(Employee e) {
+        if(e.equals(employee) && "Pending".equals(status)) {
+            return "Pending leave request: " + numDaysLeave + " days, type: " + leaveType;
+        }
+        return "No pending leave requests for " + e.getFullName();
+    }   
+
+    @Override
+    public String generateEmployeeReport(Employee e) {
+        if(e.equals(employee)) {
+            return "Leave Report for " + e.getFullName() + ": " + numDaysLeave + " days, status: " + status;
+        }
+        return "";
+    }
+
+    @Override
+    public String generateDepartmentReport(Department d) {
+        StringBuilder sb = new StringBuilder("Leave Report for Department " + d.getDepartmentName() + ":\n");
+        for(Employee e : d.getEmployees().values()) {
+            if(e.equals(employee)) {
+                sb.append("- ").append(generateEmployeeReport(e)).append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public double calculateBudgetImpact(Employee e) {
+        if(e.equals(employee)) {
+            return numDaysLeave * 200.0;
+        }
+        return 0;
     }
 }

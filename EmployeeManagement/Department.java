@@ -1,8 +1,9 @@
 package EmployeeManagement;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
-public class Department {
+public class Department implements Reportable, Approver {
     /**
      * Controls employee Department changes.
      * 
@@ -88,6 +89,10 @@ public class Department {
         return employeeList;
     }
 
+    public HashMap<Integer, Employee> getEmployees(){
+        return this.headCount;
+    }
+
     public int getNumInDept(){
         return headCount.size();
     }
@@ -105,5 +110,40 @@ public class Department {
            "\n Head Count: " + this.getEmployeeList();
     }
 
-    
+    @Override
+    public String generateEmployeeReport(Employee e) {
+        return "Employee Report for " + e.getFullName() + " in " + departmentName +
+               ": Department ID " + e.getDepartmentID();
+    }
+
+    @Override
+    public String generateDepartmentReport(Department d) {
+        StringBuilder sb = new StringBuilder("Department " + d.getDepartmentName() + " Employees:\n");
+        for (Employee e : d.getEmployees().values()) {
+            sb.append("- ").append(e.getFullName()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public double calculateBudgetImpact(Employee e) {
+        // Example: simple fixed budget per employee
+        return 1000.0; 
+    }
+
+    @Override
+    public boolean approveRequest(Employee e, String requestType) {
+        // Example logic
+        return true;
+    }
+
+    @Override
+    public boolean rejectRequest(Employee e, String requestType) {
+        return false;
+    }
+
+    @Override
+    public String pendingRequests(Employee e) {
+        return "No pending requests for " + e.getFullName();
+    }
 }

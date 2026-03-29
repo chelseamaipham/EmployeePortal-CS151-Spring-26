@@ -1,6 +1,6 @@
 package EmployeeManagement;
 
-public class Benefits {
+public class Benefits implements Reportable,Approver {
     private Employee employee;
     private String planLevel;
     private String status;
@@ -11,6 +11,7 @@ public class Benefits {
     static int count;
     static int MAX_INSTANCE = 100;
     private Benefits benefits;
+    private boolean active = true;
 
     public Benefits(Employee employee, String planLevel, String status, int benefitID, String enrollmentDate, String expiryDate, String cancelReason) throws Exception{
         count++;
@@ -87,4 +88,53 @@ public class Benefits {
         expiryDate = s;
     }
 
+    @Override
+    public String generateEmployeeReport(Employee e) {
+        String activeString = "";
+        if(active){
+            activeString = "Active";
+        }else{
+            activeString = "Inactive";
+        }
+        return "Benefits Report for " + e.getFullName() + ": Plan " + planLevel +
+               ", Status: " + activeString;
+    }
+
+    @Override
+    public String generateDepartmentReport(Department d) {
+        StringBuilder sb = new StringBuilder("Benefits report for Department " + d.getDepartmentName() + ":\n");
+        for (Employee e : d.getEmployees().values()) {
+            sb.append("- ").append(generateEmployeeReport(e)).append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public double calculateBudgetImpact(Employee e) {
+        // Example: cost based on plan level
+        switch (planLevel.toLowerCase()) {
+            case "gold": return 5000;
+            case "silver": return 3000;
+            default: return 1000;
+        }
+    }
+
+    @Override
+    public boolean approveRequest(Employee e, String requestType) {
+        return active; // can approve only if active
+    }
+
+    @Override
+    public boolean rejectRequest(Employee e, String requestType) {
+        return !active;
+    }
+
+    @Override
+    public String pendingRequests(Employee e) {
+        if(active){
+            return "No pending benefits requests for " + e.getFullName();
+        }else{
+            return "Benefits inactive";
+        }
+    }
 }

@@ -1,6 +1,6 @@
 package EmployeeManagement;
 
-public class Recruitment {
+public class Recruitment implements Reportable {
     /**
      * Makes sure that proper rewards are given for Recruitment activites across departments and externally hired candidates.
      * 
@@ -60,5 +60,31 @@ public class Recruitment {
         dept.addEmployee(candidate);
         referrer.addReferral();
         System.out.println(referrer.getFullName() + " referred " + candidate.getFullName()); 
+    }
+
+    @Override
+    public String generateEmployeeReport(Employee e) {
+        return "Recruitment Report for Employee: " + e.getFullName() +
+               "\nEmployee ID: " + e.getEmployeeID() +
+               "\nDepartment ID: " + e.getDepartmentID() +
+               "\nReferral Count: " + e.getReferralCount();
+    }
+
+    @Override
+    public String generateDepartmentReport(Department d) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Recruitment Report for Department: ").append(d.getDepartmentName()).append("\n");
+        for (Employee e : d.headCount.values()) {
+            sb.append(e.getFullName())
+              .append(" - Referrals: ").append(e.getReferralCount())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public double calculateBudgetImpact(Employee e) {
+        double costPerReferral = 500;
+        return e.getReferralCount() * costPerReferral;
     }
 }

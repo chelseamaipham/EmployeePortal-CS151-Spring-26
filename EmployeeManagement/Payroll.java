@@ -1,6 +1,6 @@
 package EmployeeManagement;
 
-public class Payroll {
+public class Payroll implements Reportable, Scheduler {
 
     public void wageStatus(Employee e) {
         System.out.println(e.getFullName() + " wage status: " + e.getPay());
@@ -64,3 +64,57 @@ public class Payroll {
     }
 }
 
+
+@Override
+public boolean canAssignShift(Employee e, String slot) {
+    Schedule schedule = e.getSchedule();
+    return schedule.getTotalHours() < 40;
+}
+
+@Override
+public void resetSchedule(Employee e) {
+    e.getSchedule().resetSchedule(e); 
+}
+
+@Override
+public String scheduleSummary(Employee e) {
+    return e.getSchedule().scheduleSummary(e);
+}
+
+@Override
+    public String generateEmployeeReport(Employee e) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Employee Payroll Report:\n");
+        sb.append("Name: ").append(e.getFullName()).append("\n");
+        sb.append("Employee ID: ").append(e.getEmployeeID()).append("\n");
+        sb.append("Dept ID: ").append(e.getDepartmentID()).append("\n");
+        sb.append("Employment Type: ").append(e.getEmploymentType()).append("\n");
+        sb.append("Current Pay: ").append(e.getPay()).append("\n");
+        if (e instanceof HourlyEmployee he) {
+            sb.append("Hourly Rate: ").append(he.getRate()).append("\n");
+            sb.append("Hours Worked: ").append(he.getHW()).append("\n");
+            sb.append("Estimated Annual Pay: ").append(he.estimateAnnualPay()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public String generateDepartmentReport(Department d) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Department Payroll Report: ").append(d.getDepartmentName()).append("\n");
+        for (Employee e : d.headCount.values()) {
+            sb.append(e.getFullName()).append(" - ").append(e.getPay()).append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public double calculateBudgetImpact(Employee e) {
+        HourlyEmployee he = (HourlyEmployee) e;
+        double impact = he.getHW() * he.getRate();
+        if (e instanceof HourlyEmployee) {
+            impact += (he.getHW()*he.getRate()*52) - (he.getHW()*he.getRate()); // future impact
+        }
+        return impact;
+    }
+}
