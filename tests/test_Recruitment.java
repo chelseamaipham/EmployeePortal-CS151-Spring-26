@@ -90,5 +90,62 @@ public class test_Recruitment {
     }
 
 
+    // transferEmployee tests
+
+    @Test
+    public void testTransfer_employeeLeavesOldDepartment() {
+        recruitment.transferEmployee(emp1, deptA, deptB);
+        assertFalse(deptA.headCount.containsValue(emp1));
+    }
+
+    @Test
+    public void testTransfer_employeeArrivesInNewDepartment() {
+        recruitment.transferEmployee(emp1, deptA, deptB);
+        assertTrue(deptB.headCount.containsValue(emp1));
+    }
+
+    @Test
+    public void testTransfer_oldDepartmentSizeDecreasesBy1() {
+        int before = deptA.getNumInDept();
+        recruitment.transferEmployee(emp1, deptA, deptB);
+        assertEquals(before - 1, deptA.getNumInDept());
+    }
+
+    @Test
+    public void testTransfer_newDepartmentSizeIncreasesBy1() {
+        int before = deptB.getNumInDept();
+        recruitment.transferEmployee(emp1, deptA, deptB);
+        assertEquals(before + 1, deptB.getNumInDept());
+    }
+
+    @Test
+    public void testTransfer_employeeDepartmentIDUpdatesToNewDept() {
+        recruitment.transferEmployee(emp1, deptA, deptB);
+        assertEquals(deptB.getDepartmentID(), emp1.getDepartmentID());
+    }
+
+    @Test
+    public void testTransfer_nullEmployee_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.transferEmployee(null, deptA, deptB);
+        });
+    }
+
+    @Test
+    public void testTransfer_nullFromDept_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.transferEmployee(emp1, null, deptB);
+        });
+    }
+
+    @Test
+    public void testTransfer_nullToDept_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.transferEmployee(emp1, deptA, null);
+        });
+    }
+
+    
+    // internalHire tests
 
 }
