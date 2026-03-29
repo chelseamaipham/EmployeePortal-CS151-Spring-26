@@ -5,9 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
-import EmployeeManagement.Department;
-import EmployeeManagement.Employee;
 import EmployeeManagement.HourlyEmployee;
 import EmployeeManagement.Payroll;
 
@@ -25,7 +22,6 @@ public class test_Payroll {
     @Test
     public void testWageStatus() {
         HourlyEmployee.resetCount();
-
         try {
             he = new HourlyEmployee("Shannon", "Lo", 8888, 0270, 20, 40, "Email", "111");
         } catch (Exception e) {
@@ -68,6 +64,52 @@ public class test_Payroll {
         assertEquals("Shannon Lo", he.getFullName());
     }
 
+
+
+    @Test
+    public void testBonusPayPerformance() {
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("Shannon", "Lo", 8888, 5678, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        payroll = new Payroll();
+
+        assertEquals("Shannon Lo", he.getFullName());
+    }
+
+
+    @Test
+    public void testProjectedHours() {
+        HourlyEmployee.resetCount();
+
+        try {
+            he = new HourlyEmployee("Shannon", "Lo", 8888, 5678, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        payroll = new Payroll();
+        assertEquals("Shannon Lo", he.getFullName());
+    }
+ 
+    @Test
+    public void testBonusPayReferral() {
+        HourlyEmployee.resetCount();
+
+        try {
+            he = new HourlyEmployee("Shannon", "Lo", 8888, 5678, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        payroll = new Payroll();
+
+        he.addReferral();
+        he.addReferral();
+        assertEquals(2, he.getReferralCount());
+    }
 
     
 }

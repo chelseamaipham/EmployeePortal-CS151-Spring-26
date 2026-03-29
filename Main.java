@@ -28,6 +28,7 @@ public class Main {
         deptList.put(initialDept.getDepartmentID(), initialDept);
         Scanner scanner = new Scanner(System.in);
         String input;
+        
         while (true) {
             System.out.println();
             System.out.println("||==============================||");
@@ -63,11 +64,13 @@ public class Main {
                     break;
                 case "4":
                     payrollMenu(scanner);
+                    break;
                 case "5":
                     benefitsMenu(scanner);
                     break;
                 case "6":
                     leaveRequestMenu(scanner);
+                    break;
                 case "7":
                     schedulingMenu(scanner);
                     break;    
@@ -585,7 +588,7 @@ public class Main {
             }
  
             switch(input){
-                
+
                 case "1": 
                     System.out.print("Enter Employee ID: ");
                     input = scanner.nextLine();
@@ -944,7 +947,7 @@ public class Main {
                     Integer intInput = Integer.parseInt(input);
                     if(empMap.containsKey(intInput)){
                         Employee e = empMap.get(intInput);
-                        System.out.println("--- Schedule for " + e.getFullName() + " ---");
+                        System.out.println("======== Schedule for " + e.getFullName() + " ========");
                         System.out.println(e.getSchedule().currentSchedule());
                     } else {
                         System.out.println("Employee not found.");
@@ -962,7 +965,7 @@ public class Main {
                     intInput = Integer.parseInt(input);
                     if(empMap.containsKey(intInput)){
                         Employee e = empMap.get(intInput);
-                        System.out.println("--- Total Hours for " + e.getFullName() + " ---");
+                        System.out.println("======== Total Hours for " + e.getFullName() + " ========");
                         System.out.println("Total scheduled hours: " + e.getSchedule().getTotalHours());
                     } else {
                         System.out.println("Employee not found.");
