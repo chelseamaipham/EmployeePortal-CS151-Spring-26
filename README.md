@@ -4,6 +4,7 @@ An Employee Portal used by HR and workers in business enterprises.
 
 ## Overview
 **Classes included:**
+- `Main`: Main method that runs and navigates the menu and scanners for user input
 - `Employee`: Stores employee information like name, ID, job details, and more
 - `Department`: Groups employee information by department
 - `Schedule`: Handles employee schedules
@@ -11,7 +12,7 @@ An Employee Portal used by HR and workers in business enterprises.
 - `LeaveRequest`: Manages time-off requests
 - `Benefits`: Stores and displays employee benefits
 - `Recruitment`: Keeps track of new hires and open positions
-- `Main`: Main method that runs and navigates the menu and scanners for user input
+
 
   
 ## Design
@@ -29,6 +30,7 @@ An Employee Portal used by HR and workers in business enterprises.
 
 ## Contributions
 - Addison Schleigh: Department and HourlyEmployee
+  - Interface design
 - Shannon Lo: Recruitment, Schedule, and Payroll
   - UML Diagram
 - Ysbrandt Seghers: LeaveRequest and Benefits
