@@ -14,11 +14,17 @@ public abstract class Employee {
         return firstName + " " + lastName;
     } 
 
-    public int getDepartmentID(){
+    public int getDepartmentID() throws NullPointerException{
+        if(this.departmentID == 0){
+            throw new NullPointerException("Employee Not in any Department");
+        }
         return this.departmentID;
     }
 
     public int getEmployeeID(){
+        if(this.employeeID == 0){
+            throw new NullPointerException("Employee Not with valid ID");
+        }
         return this.employeeID;
     }
 
