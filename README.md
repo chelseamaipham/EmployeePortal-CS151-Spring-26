@@ -20,7 +20,7 @@ An Employee Portal used by HR and workers in business enterprises.
 ### Navigation
 
 - Every menu runs inside a `while(true)` loop and takes you to a sub-menu through different switch cases. It will keep you in the current menu until you select return at the bottom or type `EXIT`.
-- Typing `EXIT` during menues will terminate the program.
+- Typing `EXIT` during menus will terminate the program.
 - Each sub-menu is its own static method that takes the shared scanner.
 
 
