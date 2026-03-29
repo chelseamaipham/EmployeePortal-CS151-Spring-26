@@ -19,7 +19,6 @@ public class Department {
     static int count;
     private static int MAX_INSTANCE = 100;
 
-    // public ArrayList<Employee> headCount;
     public HashMap<Integer, Employee> headCount;
     private double budget;
 

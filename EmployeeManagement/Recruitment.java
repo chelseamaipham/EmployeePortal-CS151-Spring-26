@@ -58,7 +58,7 @@ public class Recruitment {
         }
         
         dept.addEmployee(candidate);
-        referrer.addReferral(); // add to referralCount
+        referrer.addReferral();
         System.out.println(referrer.getFullName() + " referred " + candidate.getFullName()); 
     }
 }
