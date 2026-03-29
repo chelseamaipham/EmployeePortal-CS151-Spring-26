@@ -20,12 +20,35 @@ public class Main {
     static Payroll payroll = new Payroll();
 
     public static void main(String[] args) throws Exception {
-        HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");
-        empMap.put(1234, initialEmp);
+        HourlyEmployee emp1 = new HourlyEmployee("John", "Doe", 2001, 5678, 30, 20, "university@email.com", "(123) 246-1357");
+        empMap.put(2001, emp1);
         HashMap<Integer, Employee> initialHeadCount = new HashMap<Integer, Employee>();
-        initialHeadCount.put(initialEmp.getEmployeeID(), initialEmp);
+        initialHeadCount.put(emp1.getEmployeeID(), emp1);
         Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000);
         deptList.put(initialDept.getDepartmentID(), initialDept);
+
+        // Create existing list of the rest of the 9 current employees! Makes 10 totla
+        HourlyEmployee emp2  = new HourlyEmployee("Jane",     "Doe",              2002, 5678, 25.00, 40, "jane.doe@sjsu.com",               "(123) 345-0101");
+        HourlyEmployee emp3  = new HourlyEmployee("Shannon",  "Lo",               2003, 5678, 18.50, 35, "shannon.lo@company.com",             "(456) 555-0102");
+        HourlyEmployee emp4  = new HourlyEmployee("Yu Hsin",  "Lo",               2004, 5678, 22.00, 40, "yuhsin.lo@sjsu.com",              "(789) 242-0103");
+        HourlyEmployee emp5  = new HourlyEmployee("Addison",  "Schleigh",         2005, 5678, 30.00, 32, "addison.schleigh@university.edu",       "(019) 529-0104");
+        HourlyEmployee emp6  = new HourlyEmployee("Ysbrandt", "Seghers",          2006, 5678, 27.50, 40, "ysbrandt.seghers@csu.edu",       "(123) 510-0105");
+        HourlyEmployee emp7  = new HourlyEmployee("Telvin",   "Zhong",            2007, 5678, 90.00, 20, "telvin.zhong@tiktok.com",           "(234) 434-0106");
+        HourlyEmployee emp8  = new HourlyEmployee("Shruthi",  "Katta",            2008, 5678, 35.00, 40, "shruthi.katta@sjsu.com",          "(345) 555-0107");
+        HourlyEmployee emp9  = new HourlyEmployee("Cynthia",  "Teniente-Matson",  2009, 5678, 24.00, 36, "cynthia.teniente-matson@sjsu.edu","(456) 398-0108");
+        HourlyEmployee emp10 = new HourlyEmployee("Anh",      "Phoong",           2010, 5678, 99.00, 40, "anh.phoong@phoonglaw.org",             "(567) 676-0109");
+
+        empMap.put(2002, emp2);
+        empMap.put(2003, emp3);
+        empMap.put(2004, emp4);
+        empMap.put(2005, emp5);
+        empMap.put(2006, emp6);
+        empMap.put(2007, emp7);
+        empMap.put(2008, emp8);
+        empMap.put(2009, emp9);
+        empMap.put(2010, emp10);
+
+
         Scanner scanner = new Scanner(System.in);
         String input;
 
@@ -136,6 +159,7 @@ public class Main {
                         System.out.println(ID + ": " + empMap.get(ID).getFullName());
                     }
                     break;
+
                 case "3":
                     System.out.println("Enter Employee ID: ");
                     input = scanner.nextLine();
@@ -153,6 +177,7 @@ public class Main {
                         System.out.println("Employee not found.");
                     }
                     break;
+
                 case "4":
                     System.out.println("Enter Employee ID: ");
                     input = scanner.nextLine();
