@@ -23,7 +23,7 @@ public abstract class Employee {
 
     public int getEmployeeID(){
         if(this.employeeID == 0){
-            throw new NullPointerException("Employee Not in any Department");
+            throw new NullPointerException("Employee Not with valid ID");
         }
         return this.employeeID;
     }
