@@ -14,7 +14,7 @@ public class Main {
     static Recruitment recruitment = new Recruitment();
             public static void main(String[] args) throws Exception {
                 HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");   
-                empMap.put(null, initialEmp);
+                empMap.put(initialEmp.getEmployeeID(), initialEmp);
                 HashMap<Integer,Employee> initialHeadCount = new HashMap<Integer,Employee>();
                 initialHeadCount.put(initialEmp.getEmployeeID(), initialEmp);
                 Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000); 
@@ -75,21 +75,22 @@ public class Main {
                 switch (input){
                     case "1":
                         System.out.println("Input paramters for Hourly Employee:");
-                        System.out.println("Input first name");
+                        System.out.println("Input first name: ");
                         String fn = scanner.nextLine();
-                        System.out.println("Input last name:");
+                        System.out.println("Input last name: ");
                         String ln = scanner.nextLine();
-                        System.out.println("Input employee ID");
+                        System.out.println("Input employee ID: ");
                         int ei = scanner.nextInt();
-                        System.out.print("Department ID: ");
-                        int di = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Hourly rate: ");
-                        double hr = Double.parseDouble(scanner.nextLine());
-                        System.out.print("Hours worked: ");
-                        int hw = Integer.parseInt(scanner.nextLine());
-                        System.out.print("Email: ");
+                        System.out.println("Department ID: ");
+                        int di = scanner.nextInt();
+                        System.out.println("Hourly rate: ");
+                        double hr = scanner.nextDouble();
+                        System.out.println("Hours worked: ");
+                        int hw = scanner.nextInt();
+                        scanner.nextLine();
+                        System.out.println("Email: ");
                         String email = scanner.nextLine();
-                        System.out.print("Phone: ");
+                        System.out.println("Phone: ");
                         String phone = scanner.nextLine();
                         HourlyEmployee emp = new HourlyEmployee(fn, ln, ei, di, hr, hw, email, phone);
                         empMap.put(ei, emp);
