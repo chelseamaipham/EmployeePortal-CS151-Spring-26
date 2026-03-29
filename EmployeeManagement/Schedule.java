@@ -13,6 +13,11 @@ public class Schedule {
         return totalHours;
     }
 
+    public void addShift(String date, int hours) {
+        shifts.add(date + ", " + hours + " hrs");
+        totalHours += hours;
+    }
+
     public String currentSchedule(){
         if (shifts.isEmpty()){
             return "No shifts.";

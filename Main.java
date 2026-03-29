@@ -6,11 +6,10 @@ import EmployeeManagement.Department;
 import EmployeeManagement.Benefits;
 import EmployeeManagement.LeaveRequest;
 import EmployeeManagement.Schedule;
+import EmployeeManagement.Payroll;
 import java.util.HashMap;
 
 public class Main {
-    //Where UI/UX will be managed
-
     static HashMap<Integer, Employee> empMap = new HashMap<Integer, Employee>();
     static HashMap<Integer, Department> deptList = new HashMap<Integer, Department>();
     static HashMap<Integer, Benefits> benefitsMap = new HashMap<Integer, Benefits>();
@@ -18,6 +17,7 @@ public class Main {
     static HashMap<Integer, Schedule> scheduleMap = new HashMap<Integer, Schedule>();
 
     static Recruitment recruitment = new Recruitment();
+    static Payroll payroll = new Payroll();
 
     public static void main(String[] args) throws Exception {
         HourlyEmployee initialEmp = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 20, "example@email.com", "(123) 246-1357");
@@ -28,6 +28,7 @@ public class Main {
         deptList.put(initialDept.getDepartmentID(), initialDept);
         Scanner scanner = new Scanner(System.in);
         String input;
+        
         while (true) {
             System.out.println();
             System.out.println("||==============================||");
@@ -61,12 +62,15 @@ public class Main {
                 case "3":
                     recruitmentMenu(scanner);
                     break;
-                //Someone needs to add case 4
+                case "4":
+                    payrollMenu(scanner);
+                    break;
                 case "5":
                     benefitsMenu(scanner);
                     break;
                 case "6":
                     leaveRequestMenu(scanner);
+                    break;
                 case "7":
                     schedulingMenu(scanner);
                     break;    
@@ -313,7 +317,7 @@ public class Main {
             }
 
             switch (input) {
-                case "1": // HIRES
+                case "1": 
                     System.out.println("Enter first name of new employee:");
                     String fn = scanner.nextLine();
 
@@ -350,7 +354,7 @@ public class Main {
                     break;
 
 
-                case "2": // FIRES
+                case "2": 
 
                     if (deptList.isEmpty()) {
                         System.out.println("That department has not been found.");
@@ -392,7 +396,7 @@ public class Main {
                     break;
 
 
-                case "3": // TRANSFERS
+                case "3":
 
                     if (empMap.isEmpty()) {
                         System.out.println("The employee has not been found.");
@@ -443,7 +447,7 @@ public class Main {
                     break;
 
 
-                case "4": // INTERNAL HIRES
+                case "4":
                     if (empMap.isEmpty()) {
                         System.out.println("The employee has not been found.");
                         break;
@@ -493,7 +497,7 @@ public class Main {
                     break;
 
 
-                case "5": // REFERRALS
+                case "5": 
                     if (empMap.isEmpty()) {
                         System.out.println("The employee has not been found.");
                         break;
@@ -548,13 +552,161 @@ public class Main {
                     break;
 
 
-                case "6": // RETURNING
+                case "6": 
                     System.out.println("Returning to previous menu.");
                     return;
 
                 default:
                     System.out.println("Invalid response.");
 
+            }
+        }
+    }
+
+    public static void payrollMenu(Scanner scanner) throws Exception {
+        while(true) {
+            System.out.println();
+            System.out.println("||==================================||");
+            System.out.println("||          PAYROLL  MENU           ||");
+            System.out.println("||==================================||");
+            System.out.println("||  1.  View Wage Status            ||");
+            System.out.println("||  2.  View Pay Frequency          ||");
+            System.out.println("||  3.  Request Pay Stub            ||");
+            System.out.println("||  4.  Request Payroll Report      ||");
+            System.out.println("||  5.  View Projected Hours        ||");
+            System.out.println("||  6.  Apply Bonus Pay             ||");
+            System.out.println("||  7.  Return to Previous Menu     ||");
+            System.out.println("||==================================||");
+            System.out.println("||  Enter 1-7   or   EXIT           ||");
+            System.out.println("||==================================||");
+            String input = scanner.nextLine();
+ 
+            if(input.equals("EXIT")){
+                System.out.println("Exiting Program...");
+                System.exit(0);
+                return;
+            }
+ 
+            switch(input){
+
+                case "1": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    Integer intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        payroll.wageStatus(empMap.get(intInput));
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "2": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        System.out.print("Enter pay frequency (e.g. Weekly, Bi-Weekly, Monthly): ");
+                        String frequency = scanner.nextLine();
+                        payroll.payFrequency(empMap.get(intInput), frequency);
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "3": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        payroll.requestPayStub(empMap.get(intInput));
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "4": 
+                    System.out.print("Enter Department ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    intInput = Integer.parseInt(input);
+
+                    if(deptList.containsKey(intInput)){
+                        payroll.requestPayrollReport(deptList.get(intInput));
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+ 
+                case "5": 
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        System.out.print("Enter projected hours: ");
+                        double projectedHours = Double.parseDouble(scanner.nextLine());
+                        payroll.projectedHours(empMap.get(intInput), projectedHours);
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "6":
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equals("EXIT")){
+                        System.out.println("Exiting Program...");
+                        System.exit(0);
+                        return;
+                    }
+
+                    intInput = Integer.parseInt(input);
+
+                    if(empMap.containsKey(intInput)){
+                        System.out.print("Enter bonus amount: $");
+                        double bonusAmount = Double.parseDouble(scanner.nextLine());
+                        System.out.print("Enter bonus type (e.g. referral, performance, holiday): ");
+                        String bonusType = scanner.nextLine();
+                        payroll.bonusPay(empMap.get(intInput), bonusAmount, bonusType);
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+ 
+                case "7": 
+                    System.out.println("Returning to previous menu...");
+                    return;
+ 
+                default:
+                    System.out.println("Invalid response. Please enter 1-7 or EXIT.");
             }
         }
     }
@@ -695,7 +847,7 @@ public class Main {
 
                     if (leaveRequestMap.containsKey(employeeID4)) {
                         LeaveRequest leaveR = leaveRequestMap.get(employeeID4);
-                        leaveR.approveLeave(leaveR.requestStatus());
+                        leaveR.approveLeave();
                         System.out.println("Leave Approved.");
                     } else {
                         System.out.println("Leave request not found.");
@@ -708,7 +860,7 @@ public class Main {
 
                     if (leaveRequestMap.containsKey(employeeID5)) {
                         LeaveRequest leaveR = leaveRequestMap.get(employeeID5);
-                        leaveR.rejectLeave(leaveR.requestStatus());
+                        leaveR.rejectLeave();
                         System.out.println("Leave Rejected.");
                     } else {
                         System.out.println("Leave request not found.");
@@ -757,9 +909,6 @@ public class Main {
                     System.out.println("Returning to previous menu.");
                     return;
 
-
-                //public static void recruitmentMenu(Scanner scanner) throws Exception {
-
             }
         }
     }
@@ -798,7 +947,7 @@ public class Main {
                     Integer intInput = Integer.parseInt(input);
                     if(empMap.containsKey(intInput)){
                         Employee e = empMap.get(intInput);
-                        System.out.println("--- Schedule for " + e.getFullName() + " ---");
+                        System.out.println("======== Schedule for " + e.getFullName() + " ========");
                         System.out.println(e.getSchedule().currentSchedule());
                     } else {
                         System.out.println("Employee not found.");
@@ -816,7 +965,7 @@ public class Main {
                     intInput = Integer.parseInt(input);
                     if(empMap.containsKey(intInput)){
                         Employee e = empMap.get(intInput);
-                        System.out.println("--- Total Hours for " + e.getFullName() + " ---");
+                        System.out.println("======== Total Hours for " + e.getFullName() + " ========");
                         System.out.println("Total scheduled hours: " + e.getSchedule().getTotalHours());
                     } else {
                         System.out.println("Employee not found.");
@@ -865,4 +1014,3 @@ public class Main {
         }
     }
 }
-

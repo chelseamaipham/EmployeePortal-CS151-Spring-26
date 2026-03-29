@@ -5,7 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.*;
 
-import EmployeeManagement.Employee;
 import EmployeeManagement.HourlyEmployee;
 
 public class test_Employee {
