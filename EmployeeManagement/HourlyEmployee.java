@@ -32,6 +32,14 @@ public class HourlyEmployee extends Employee{
         return "Hourly Employee";
     }
 
+    @Override
+    public double calculateBonus(){
+        if(hoursWorked > 40){
+            return hourlyRate*hoursWorked*0.05;
+        }
+        return 0;
+    }
+
     public String estimateAnnualPay() {
         Double annPay = hourlyRate * hoursWorked * 52;
         String payString = String.format("%.2f", annPay);
@@ -70,7 +78,8 @@ public class HourlyEmployee extends Employee{
                "\n Referrals: " + this.getReferralCount() +
                "\nHourly Rate: " + this.getRate() +
                "\nHours Worked: " + this.getHW() +
-               "\nEstimated Annual Pay: " + this.estimateAnnualPay();
+               "\nEstimated Annual Pay: " + this.estimateAnnualPay() +
+               "\nTotal Bonus: " + this.calculateBonus();
     }
 
     public static void resetCount() {

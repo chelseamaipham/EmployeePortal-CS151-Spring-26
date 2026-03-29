@@ -51,6 +51,7 @@ public abstract class Employee {
 
     public abstract String getPay();
     public abstract String getEmploymentType();
+    public abstract double calculateBonus();
 
     public void setEmployeeID(int employeeID) {
         this.employeeID = employeeID;
