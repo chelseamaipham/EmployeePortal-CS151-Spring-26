@@ -3,6 +3,10 @@ An Employee Portal used by HR and workers in business enterprises.
 
 
 ## Overview
+
+The EmployeePortal program is a console Employee Management System designed for human resources staff and employees to access and manage employment related information. It provides a centralized interface where users can perform tasks such as adding and managing employee records, organizing departments, handling recruitment processes, and viewing payroll details. In addition, it allows users to manage benefits, submit and track leave requests, and review work schedules. The menu and sub-menu structure makes it easy to navigate, enabling all users to maintain thier own data and statuses efficiently while giving also a simple way to view and manage their own work-related information and resources.
+
+
 **Classes included:**
 - `Main`: Main method that runs and navigates the menu and scanners for user input
 - `Employee`: Stores employee information like name, ID, job details, and more
