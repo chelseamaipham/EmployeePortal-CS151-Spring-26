@@ -55,8 +55,8 @@ public class test_Schedule {
         schedule.addShift("2026-01-30", 9);
 
         String result = schedule.currentSchedule();
-        assertTrue(result.contains("2026-01-27"));
-        assertTrue(result.contains("2026-01-28"));
+        assertTrue(result.contains("2026-01-29"));
+        assertTrue(result.contains("2026-01-30"));
     }
 
 }
