@@ -75,6 +75,18 @@ public class test_Employee {
     }
 
     @Test
+    public void testBonus() throws Exception{
+        HourlyEmployee.resetCount();
+        try {
+            he = new HourlyEmployee("John", "Doe", 1234, 5678, 30, 50, "Email", "111");
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        double bonus = he.calculateBonus();
+        assertEquals(75.0,bonus);
+    }
+
+    @Test
     public void testObjectLimit() throws Exception{
         HourlyEmployee.resetCount();
         for(int i = 0; i < 100; i++){

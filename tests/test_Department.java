@@ -12,6 +12,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 
 public class test_Department {
@@ -44,6 +47,20 @@ public class test_Department {
         Department dept = new Department(123, null, empList, 0);
         dept.removeEmployee(he.getEmployeeID());
         assertFalse(dept.headCount.containsValue(he));
+    }
+
+    @Test
+    public void test_getEmpList() throws Exception {
+        Department.resetCount();
+        HourlyEmployee he1 = new HourlyEmployee("John", "Adams", 1234, 5678, 0, 0,null,null);
+        HourlyEmployee he2 = new HourlyEmployee("George", "Washington", 2468, 1357, 0, 0,null,null);
+        HashMap<Integer, Employee> empList = new HashMap<Integer, Employee>();
+        empList.put(he1.getEmployeeID(),he1);
+        empList.put(he2.getEmployeeID(),he2);
+        Department dept = new Department(123, null, empList, 0);
+        ArrayList<String> empNames = dept.getEmployeeList();
+        List<String> expected = Arrays.asList("John Adams", "George Washington");
+        assertEquals(expected, empNames);
     }
 
     @Test
