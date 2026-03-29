@@ -1,4 +1,10 @@
 package EmployeeManagement;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class Benefits {
     private Employee employee;
     private String planLevel;
@@ -7,8 +13,16 @@ public class Benefits {
     private String enrollmentDate;
     private String expiryDate;
     private String cancelReason;
+    static int count;
+    static int MAX_INSTANCE = 100;
+    private Benefits benefits;
 
-    public Benefits(Employee employee, String planLevel, String status, int benefitID, String enrollmentDate, String expiryDate, String cancelReason){
+    public Benefits(Employee employee, String planLevel, String status, int benefitID, String enrollmentDate, String expiryDate, String cancelReason) throws Exception{
+        count++;
+        if(count > MAX_INSTANCE){
+            throw new Exception("Exceeded object limit");
+        }
+
         this.employee = employee;
         this.planLevel = planLevel;
         this.status = status;
@@ -16,6 +30,27 @@ public class Benefits {
         this.enrollmentDate = enrollmentDate;
         this.expiryDate = expiryDate;
         this.cancelReason = cancelReason;
+    }
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        benefits = new Benefits(employee, "Gold", "Active", 1, "2024-01-01", "2025-01-01", ""); // <-- inside setUp
+    }
+
+    @Test
+    public void testBenefitStatusActive() {
+        assertEquals("Medical Coverage", benefits.benefitStatus("Active"));
+    }
+
+    @Test
+    public void testBenefitStatusInactive() {
+        assertEquals("You are not actively covered", benefits.benefitStatus("Inactive"));
+    }
+
+    @Test
+    public void testCancelEnrollment() {
+        String result = benefits.cancelEnrollment("Personal reasons");
+        assertEquals("Canceled", benefits.getStatus());
     }
     public String getStatus(){
         return status;
