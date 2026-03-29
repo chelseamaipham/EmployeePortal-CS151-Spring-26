@@ -3,7 +3,7 @@ package EmployeeManagement;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Schedule {
+public class Schedule implements Scheduler {
 
     // Store employee schedules as "YYYY-MM-DD, (# hrs)"
     private List<String> shifts = new ArrayList<>();
@@ -87,6 +87,20 @@ public class Schedule {
         return hoursPTO;
     }
 
+    @Override
+    public boolean canAssignShift(Employee e, String slot) {
+        return totalHours < 40;
+    }
 
+    @Override
+    public void resetSchedule(Employee e) {
+        shifts.clear();
+        totalHours = 0;
+    }
+
+    @Override
+    public String scheduleSummary(Employee e) {
+        return e.getFullName() + " has " + shifts.size() + " shifts totaling " + totalHours + " hours.";
+    }
 
 }
