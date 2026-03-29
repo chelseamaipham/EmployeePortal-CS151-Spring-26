@@ -30,4 +30,16 @@ public class test_Schedule {
         assertEquals(0, he1.getSchedule().getTotalHours());
     }
 
+
+    @Test
+    public void testCurrentScheduleEmpty() {
+        HourlyEmployee.resetCount();
+        try {
+            he1 = new HourlyEmployee("Ysbrandt", "Seghurs", 1234, 5678, 20, 40, "Email", "111");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+        assertEquals("No shifts.", he1.getSchedule().currentSchedule());
+    }
+
 }
