@@ -148,4 +148,42 @@ public class test_Recruitment {
     
     // internalHire tests
 
+    @Test
+    public void testInternalHire_employeeLeavesOldDepartment() {
+        recruitment.internalHire(emp1, deptA, deptB);
+        assertFalse(deptA.headCount.containsValue(emp1));
+    }
+
+    @Test
+    public void testInternalHire_employeeArrivesInNewDepartment() {
+        recruitment.internalHire(emp1, deptA, deptB);
+        assertTrue(deptB.headCount.containsValue(emp1));
+    }
+
+    @Test
+    public void testInternalHire_employeeDepartmentIDUpdates() {
+        recruitment.internalHire(emp1, deptA, deptB);
+        assertEquals(deptB.getDepartmentID(), emp1.getDepartmentID());
+    }
+
+    @Test
+    public void testInternalHire_nullEmployee_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.internalHire(null, deptA, deptB);
+        });
+    }
+
+    @Test
+    public void testInternalHire_nullFromDept_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.internalHire(emp1, null, deptB);
+        });
+    }
+
+    @Test
+    public void testInternalHire_nullToDept_throwsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            recruitment.internalHire(emp1, deptA, null);
+        });
+    }
 }
