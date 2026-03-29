@@ -62,7 +62,7 @@ public class Payroll implements Reportable, Scheduler {
             System.out.println(e.getFullName() + " received a " + bonusType + " bonus of $" + amount);
         }
     }
-}
+
 
 
 @Override
@@ -117,4 +117,5 @@ public String scheduleSummary(Employee e) {
         }
         return impact;
     }
+}
 }
