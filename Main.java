@@ -28,7 +28,7 @@ public class Main {
         deptList.put(initialDept.getDepartmentID(), initialDept);
         Scanner scanner = new Scanner(System.in);
         String input;
-        
+
         while (true) {
             System.out.println();
             System.out.println("||==============================||");
@@ -803,7 +803,7 @@ public class Main {
                 System.exit(0);
                 return;
             }
-
+            
             switch (input) {
                 case "1":
                     System.out.println("Enter Employee ID: ");
