@@ -1,6 +1,24 @@
 package EmployeeManagement;
 
 public class Benefits implements Reportable,Approver {
+
+    /**
+     * Manages employee benefits enrollment, plan levels, and benefit status.
+     * Implements Reportable and Approver interfaces for generating reports
+     * and handling benefit approval requests.
+     *
+     * @param employee
+     * @param planLevel
+     * @param status
+     * @param benefitID
+     * @param enrollmentDate
+     * @param expiryDate
+     * @param cancelReason
+     * @param count
+     * @param MAX_INSTANCE
+     * @param active
+     */
+
     public Employee employee;
     private String planLevel;
     private String status;

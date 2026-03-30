@@ -1,5 +1,24 @@
 package EmployeeManagement;
 public class HourlyEmployee extends Employee{
+
+    /**
+     * Represents an hourly employee in the system, extending the base Employee class.
+     * Manages hourly rate, hours worked, pay calculation, and bonus eligibility.
+     *
+     * @param count
+     * @param MAX_INSTANCE
+     * @param hourlyRate
+     * @param hoursWorked
+     * @param f firstName
+     * @param l lastName
+     * @param ei employeeID
+     * @param di departmentID
+     * @param hr hourlyRate
+     * @param hw hoursWorked
+     * @param e email
+     * @param p phone
+     */
+    
     static int count = 0;
     static int MAX_INSTANCE = 100;
     private double hourlyRate;

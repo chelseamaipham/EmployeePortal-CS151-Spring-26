@@ -1,6 +1,23 @@
 package EmployeeManagement;
 
 public class LeaveRequest implements Reportable, Approver {
+
+    /**
+     * Represents a leave request submitted by an employee.
+     * Implements Reportable and Approver interfaces for generating reports
+     * and handling leave approval and rejection.
+     *
+     * @param requestID
+     * @param status
+     * @param leaveType
+     * @param numDaysLeave
+     * @param employee
+     * @param hoursLeftPTO
+     * @param reason
+     * @param MAX_INSTANCE
+     * @param count
+     */
+
     private int requestID;
     private String status;
     private String leaveType;

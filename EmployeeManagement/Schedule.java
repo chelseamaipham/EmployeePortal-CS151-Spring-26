@@ -5,6 +5,20 @@ import java.util.List;
 
 public class Schedule implements Scheduler {
 
+    /**
+     * Manages employee shift scheduling, including adding, changing, swapping,
+     * and resetting schedules, as well as tracking total hours worked.
+     * 
+     * @param shifts
+     * @param totalHours
+     * @param date
+     * @param hours
+     * @param swapMine
+     * @param swapWith
+     * @param e
+     * @param slot
+     */
+
     // Store employee schedules as "YYYY-MM-DD, (# hrs)"
     private List<String> shifts = new ArrayList<>();
     private int totalHours = 0;
