@@ -48,6 +48,16 @@ public class Main {
         empMap.put(2009, emp9);
         empMap.put(2010, emp10);
 
+        // also add them to the Accounting department so they show in payroll reports
+        initialDept.addEmployee(emp2);
+        initialDept.addEmployee(emp3);
+        initialDept.addEmployee(emp4);
+        initialDept.addEmployee(emp5);
+        initialDept.addEmployee(emp6);
+        initialDept.addEmployee(emp7);
+        initialDept.addEmployee(emp8);
+        initialDept.addEmployee(emp9);
+        initialDept.addEmployee(emp10);
 
         Scanner scanner = new Scanner(System.in);
         String input;
