@@ -39,7 +39,7 @@ All menus follow the same pattern for finding employees and departments:
 
 
 ## Installation Instructions
-### Preqequesities:
+### Prerequisites:
 - Java JDK
 - VS Code
 
