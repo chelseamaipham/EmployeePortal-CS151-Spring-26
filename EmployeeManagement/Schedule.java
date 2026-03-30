@@ -60,7 +60,7 @@ public class Schedule implements Scheduler {
 
     public String swapSchedule(Employee swapMine, Employee swapWith){
         System.out.printf("Currently swapping %s schedule...", swapMine.getFullName());
-        System.out.printf("Swapping %s schedule with %s schedule...", swapMine.getFullName(), swapWith.getFullName());
+        System.out.printf("\nSwapping %s schedule with %s schedule...", swapMine.getFullName(), swapWith.getFullName());
 
         Schedule otherSchedule = swapWith.getSchedule();
 
@@ -73,7 +73,7 @@ public class Schedule implements Scheduler {
         otherSchedule.shifts = tempShifts;
         otherSchedule.totalHours = tempHours;
 
-        String swap_confirmation = String.format("Schedule for % has been swapped with schedule for %.", swapMine.getFullName(), swapWith.getFullName());
+        String swap_confirmation = String.format("\nSchedule for %s has been swapped with schedule for %s.", swapMine.getFullName(), swapWith.getFullName());
         return (swap_confirmation);
     }
 
