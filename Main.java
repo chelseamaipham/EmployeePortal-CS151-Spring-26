@@ -436,7 +436,7 @@ public class Main {
             System.out.println("||  4.  Internal Hire               ||");
             System.out.println("||  5.  Referral                    ||");
             System.out.println("||  6.  Generate Employee Report    ||");
-            System.out.println("||  7.  Generate Employee Report    ||");
+            System.out.println("||  7.  Generate Department Report    ||");
             System.out.println("||  8.  Calculate Employee Budget   ||");
             System.out.println("||  9.  Return to Previous Menu     ||");
             System.out.println("||==================================||");
