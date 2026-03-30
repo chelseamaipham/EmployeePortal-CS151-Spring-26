@@ -766,10 +766,10 @@ public class Main {
             System.out.println("||  7.  Generate Employee Report    ||");
             System.out.println("||  8.  Generate Department Report  ||");
             System.out.println("||  9.  Calculate Employee Budget   ||");
-            System.out.println("||  10.  Can Assign Shift?          ||");
-            System.out.println("||  11.  Reset Employee Schedule    ||");
-            System.out.println("||  12.  Schedule Summary           ||");
-            System.out.println("||  13.  Return to Previous Menu    ||");
+            System.out.println("||  10. Can Assign Shift?           ||");
+            System.out.println("||  11. Reset Employee Schedule     ||");
+            System.out.println("||  12. Schedule Summary            ||");
+            System.out.println("||  13. Return to Previous Menu     ||");
             System.out.println("||==================================||");
             System.out.println("||  Enter 1-13   or   EXIT          ||");
             System.out.println("||==================================||");
