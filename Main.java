@@ -33,6 +33,7 @@ public class Main {
         Department engineering = new Department(1002, "Engineering", engineeringHC,120000);
         Department humanResources = new Department(1003, "Human Resources", hrHC, 60000);
         Department marketing = new Department(1004, "Marketing", marketingHC,75000);
+
         
         deptList.put(2000, executive);
         deptList.put(1001, accounting);
@@ -138,6 +139,11 @@ public class Main {
         emp10.getSchedule().addShift("2026-03-25", 8);
         emp10.getSchedule().addShift("2026-03-26", 8);
         emp10.getSchedule().addShift("2026-03-27", 8);
+
+        LeaveRequest lr1 = new LeaveRequest(emp1, "Pending", 1, "PTO", 5, 40, "Vacation");
+        LeaveRequest lr2 = new LeaveRequest(emp2, "Pending", 2, "PTO", 3, 32, "Medical");
+        leaveRequestMap.put(2001, lr1);
+        leaveRequestMap.put(2002, lr2);
 
 
         Scanner scanner = new Scanner(System.in);
