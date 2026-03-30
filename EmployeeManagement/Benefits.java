@@ -111,7 +111,6 @@ public class Benefits implements Reportable,Approver {
 
     @Override
     public double calculateBudgetImpact(Employee e) {
-        // Example: cost based on plan level
         switch (planLevel.toLowerCase()) {
             case "gold": return 5000;
             case "silver": return 3000;
@@ -121,7 +120,7 @@ public class Benefits implements Reportable,Approver {
 
     @Override
     public boolean approveRequest(Employee e, String requestType) {
-        return active; // can approve only if active
+        return active;
     }
 
     @Override
