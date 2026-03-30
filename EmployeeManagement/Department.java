@@ -1,7 +1,6 @@
 package EmployeeManagement;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 public class Department implements Reportable, Approver {
     /**
@@ -112,8 +111,7 @@ public class Department implements Reportable, Approver {
 
     @Override
     public String generateEmployeeReport(Employee e) {
-        return "Employee Report for " + e.getFullName() + " in " + departmentName +
-               ": Department ID " + e.getDepartmentID();
+        return e.toString() + "\nImpact: " + calculateBudgetImpact(e);
     }
 
     @Override
@@ -127,13 +125,14 @@ public class Department implements Reportable, Approver {
 
     @Override
     public double calculateBudgetImpact(Employee e) {
-        // Example: simple fixed budget per employee
+        if(e instanceof HourlyEmployee){
+            return ((HourlyEmployee) e).getRate()*((HourlyEmployee) e).getHW() * 52;
+        }
         return 1000.0; 
     }
 
     @Override
     public boolean approveRequest(Employee e, String requestType) {
-        // Example logic
         return true;
     }
 

@@ -1,7 +1,7 @@
 package EmployeeManagement;
 
 public class Benefits implements Reportable,Approver {
-    private Employee employee;
+    public Employee employee;
     private String planLevel;
     private String status;
     private int benefitID;
