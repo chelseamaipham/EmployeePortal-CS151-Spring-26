@@ -175,7 +175,9 @@ This program is an Employee Portal used through your terminal. You interact with
 
 ## Contributions
 - Addison Schleigh: Employee, Department and HourlyEmployee
-  - Interface design
+  - Interface design and @Overrides
 - Shannon Lo: Recruitment, Schedule, and Payroll
   - UML Diagram
+  - Creating existing employee information
 - Ysbrandt Seghers: LeaveRequest and Benefits
+  - Managing Presentation Recording
