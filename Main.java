@@ -20,14 +20,29 @@ public class Main {
     static Payroll payroll = new Payroll();
 
     public static void main(String[] args) throws Exception {
-        HourlyEmployee emp1 = new HourlyEmployee("John", "Doe", 2001, 5678, 30, 20, "university@email.com", "(123) 246-1357");
-        empMap.put(2001, emp1);
-        HashMap<Integer, Employee> initialHeadCount = new HashMap<Integer, Employee>();
-        initialHeadCount.put(emp1.getEmployeeID(), emp1);
-        Department initialDept = new Department(5678, "Accounting", initialHeadCount, 80000);
-        deptList.put(initialDept.getDepartmentID(), initialDept);
 
-        // Create existing list of the rest of the 9 current employees! Makes 10 totla
+        // Create Departments
+        HashMap<Integer, Employee> executiveHC = new HashMap<Integer, Employee>();
+        HashMap<Integer, Employee> accountingHC = new HashMap<Integer, Employee>();
+        HashMap<Integer, Employee> engineeringHC = new HashMap<Integer, Employee>();
+        HashMap<Integer, Employee> hrHC = new HashMap<Integer, Employee>();
+        HashMap<Integer, Employee> marketingHC = new HashMap<Integer, Employee>();
+
+        Department executive = new Department(2000, "Executive", executiveHC,80000);
+        Department accounting = new Department(1001, "Accounting", accountingHC,80000);
+        Department engineering = new Department(1002, "Engineering", engineeringHC,120000);
+        Department humanResources = new Department(1003, "Human Resources", hrHC, 60000);
+        Department marketing = new Department(1004, "Marketing", marketingHC,75000);
+        
+        deptList.put(2000, executive);
+        deptList.put(1001, accounting);
+        deptList.put(1002, engineering);
+        deptList.put(1003, humanResources);
+        deptList.put(1004, marketing);
+
+
+        // Create Existing Employees
+        HourlyEmployee emp1  = new HourlyEmployee("John",     "Doe",              2001, 5678, 30.00, 20, "university@email.com", "(123) 246-1357");
         HourlyEmployee emp2  = new HourlyEmployee("Jane",     "Doe",              2002, 5678, 25.00, 40, "jane.doe@sjsu.com",               "(123) 345-0101");
         HourlyEmployee emp3  = new HourlyEmployee("Shannon",  "Lo",               2003, 5678, 18.50, 35, "shannon.lo@company.com",             "(456) 555-0102");
         HourlyEmployee emp4  = new HourlyEmployee("Yu Hsin",  "Lo",               2004, 5678, 22.00, 40, "yuhsin.lo@sjsu.com",              "(789) 242-0103");
@@ -38,6 +53,7 @@ public class Main {
         HourlyEmployee emp9  = new HourlyEmployee("Cynthia",  "Teniente-Matson",  2009, 5678, 24.00, 36, "cynthia.teniente-matson@sjsu.edu","(456) 398-0108");
         HourlyEmployee emp10 = new HourlyEmployee("Anh",      "Phoong",           2010, 5678, 99.00, 40, "anh.phoong@phoonglaw.org",             "(567) 676-0109");
 
+        empMap.put(2001, emp1);
         empMap.put(2002, emp2);
         empMap.put(2003, emp3);
         empMap.put(2004, emp4);
@@ -48,16 +64,22 @@ public class Main {
         empMap.put(2009, emp9);
         empMap.put(2010, emp10);
 
-        // also add them to the Accounting department so they show in payroll reports
-        initialDept.addEmployee(emp2);
-        initialDept.addEmployee(emp3);
-        initialDept.addEmployee(emp4);
-        initialDept.addEmployee(emp5);
-        initialDept.addEmployee(emp6);
-        initialDept.addEmployee(emp7);
-        initialDept.addEmployee(emp8);
-        initialDept.addEmployee(emp9);
-        initialDept.addEmployee(emp10);
+        // also add them to the correct departments so they show in payroll reports
+        executive.addEmployee(emp1);
+        
+        accounting.addEmployee(emp2);
+
+        engineering.addEmployee(emp3);
+        engineering.addEmployee(emp4);
+        engineering.addEmployee(emp5);
+
+        humanResources.addEmployee(emp6);
+        humanResources.addEmployee(emp7);
+
+        marketing.addEmployee(emp8);
+        marketing.addEmployee(emp9);
+        marketing.addEmployee(emp10);
+
 
         Scanner scanner = new Scanner(System.in);
         String input;
