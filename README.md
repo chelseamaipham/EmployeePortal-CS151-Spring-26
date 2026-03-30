@@ -96,8 +96,12 @@ This program is an Employee Portal used through your terminal. You interact with
 1. Add a department  
 2. View all departments  
 3. View department details  
-4. Set department budget  
-5. Return to previous menu  
+4. Set department budget
+5. Generate Employee Report
+6. Generate Department Report
+7. Approve Employee Request
+8. Reject Employee Request  
+9. Return to previous menu  
 
 
 #### Recruitment Menu
@@ -105,8 +109,11 @@ This program is an Employee Portal used through your terminal. You interact with
 2. Fire an employee  
 3. Transfer an employee  
 4. Internal hire  
-5. Refer a candidate  
-6. Return to previous menu  
+5. Refer a candidate
+6. Generate Employee Report
+7. Generate Department Report
+8. Calculate Employee Budget
+9. Return to previous menu  
 
 
 #### Payroll Menu
@@ -115,15 +122,27 @@ This program is an Employee Portal used through your terminal. You interact with
 3. Request pay stub  
 4. Generate payroll report  
 5. View projected hours  
-6. Apply bonus pay  
-7. Return to previous menu  
+6. Apply bonus pay
+7. Generate Employee Report
+8. Generate Department Report
+9. Calculate Employee Budget
+10. Can Assign Shift?
+11. Reset Employee Schedule
+12. Schedule Summary 
+13. Return to previous menu  
 
 
 #### Benefits Menu
 1. View current benefits  
 2. View benefit status  
-3. Cancel enrollment  
-4. Return to previous menu
+3. Cancel enrollment
+4. Generate Employee Report
+5. Genereate Department Report
+6. Calculate Budget Impact
+7. Approve Request
+8. Reject Request
+9. View Pending Requests
+10. Return to previous menu
 
 
 #### Leave Request Menu
@@ -134,14 +153,23 @@ This program is an Employee Portal used through your terminal. You interact with
 5. Reject leave  
 6. View leave reason  
 7. View PTO hours  
-8. View number of leave days  
-9. Return to previous menu  
+8. View number of leave days
+9. Generate Employee Report
+10. Generate Department Report
+11. Calculate Budget Impact
+12. Approve Request (Interface)
+13. Reject Request (Interface)
+14. View Pending Requests
+15. Return to previous menu  
 
 #### Schedule Menu
 1. View employee schedule  
 2. View total hours  
-3. Swap schedules  
-4. Return to previous menu 
+3. Swap schedules
+4. Check if can Assign Shift
+5. Reset Schedule
+6. Schedule Summary
+7. Return to previous menu 
 
 
 
