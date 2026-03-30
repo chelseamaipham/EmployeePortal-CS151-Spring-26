@@ -27,6 +27,16 @@ The EmployeePortal program is a console Employee Management System designed for 
 - Typing `EXIT` during menus will terminate the program.
 - Each sub-menu is its own static method that takes the shared scanner.
 
+### Lookup Pattern
+
+All menus follow the same pattern for finding employees and departments:
+
+1. Print all entries in the relevant map (ID + name)
+2. Prompt the user to enter an ID
+3. Use `containsKey()` to validate the input
+4. Retrieve the object with `map.get(id)`
+5. Call the appropriate method on the retrieved object
+
 
 ## Installation Instructions
 
