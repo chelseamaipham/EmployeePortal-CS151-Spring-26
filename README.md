@@ -74,102 +74,103 @@ This program is an Employee Portal used through your terminal. You interact with
 
 #### Main Menu
 
-1. Employee  
-2. Department  
-3. Recruitment  
-4. Payroll  
-5. Benefits  
-6. Leave Request  
-7. Schedule  
+1. Employee
+2. Department
+3. Recruitment
+4. Payroll
+5. Benefits
+6. Leave Request
+7. Schedule
 
 
 #### Employee Menu
-1. Add a new employee  
-2. List all employees  
-3. View employee details by ID  
-4. Update contact information  
-5. Update work information (rate and hours)  
-6. Return to previous menu
+1. Add Employee
+2. List Employees
+3. View Employee Details
+4. Update Contact Info
+5. Update Work Info (Rate/Hours)
+6. Return to Previous Menu
    
 
 #### Department Menu
-1. Add a department  
-2. View all departments  
-3. View department details  
-4. Set department budget
+1. Add Department
+2. View Departments
+3. View Department Details
+4. Set Budget
 5. Generate Employee Report
 6. Generate Department Report
 7. Approve Employee Request
-8. Reject Employee Request  
-9. Return to previous menu  
+8. Reject Employee Request
+9. Return to Previous Menu
 
 
 #### Recruitment Menu
-1. Hire an employee  
-2. Fire an employee  
-3. Transfer an employee  
-4. Internal hire  
-5. Refer a candidate
+1. Hire Employee
+2. Fire Employee
+3. Transfer Employee
+4. Internal Hire
+5. Referral
 6. Generate Employee Report
 7. Generate Department Report
 8. Calculate Employee Budget
-9. Return to previous menu  
+9. Return to Previous Menu 
 
 
 #### Payroll Menu
-1. View wage status  
-2. Set or view pay frequency  
-3. Request pay stub  
-4. Generate payroll report  
-5. View projected hours  
-6. Apply bonus pay
+1. View Wage Status
+2. View Pay Frequency
+3. Request Pay Stub
+4. Request Payroll Report
+5. View Projected Hours
+6. Apply Bonus Pay
 7. Generate Employee Report
 8. Generate Department Report
 9. Calculate Employee Budget
 10. Can Assign Shift?
 11. Reset Employee Schedule
-12. Schedule Summary 
-13. Return to previous menu  
+12. Schedule Summary
+13. Return to Previous Menu 
 
 
 #### Benefits Menu
-1. View current benefits  
-2. View benefit status  
-3. Cancel enrollment
+1. View Current Benefits
+2. View Benefit Status
+3. Cancel Enrollment
 4. Generate Employee Report
-5. Genereate Department Report
+5. Generate Department Report
 6. Calculate Budget Impact
 7. Approve Request
 8. Reject Request
 9. View Pending Requests
-10. Return to previous menu
+10. Return to Previous Menu
 
 
 #### Leave Request Menu
-1. Submit leave request  
-2. Check approval status  
-3. View request status  
-4. Approve leave  
-5. Reject leave  
-6. View leave reason  
-7. View PTO hours  
-8. View number of leave days
+1. Submit Leave Request
+2. Check Approval Status
+3. View Request Status
+4. Approve Leave
+5. Reject Leave
+6. View Reason for Leave
+7. View Hours Left of PTO
+8. View Number of Days of Leave
 9. Generate Employee Report
 10. Generate Department Report
 11. Calculate Budget Impact
 12. Approve Request (Interface)
 13. Reject Request (Interface)
 14. View Pending Requests
-15. Return to previous menu  
+15. Return to Previous Menu
 
 #### Schedule Menu
-1. View employee schedule  
-2. View total hours  
-3. Swap schedules
-4. Check if can Assign Shift
+1. View Employee Schedule
+2. View Total Hours
+3. Swap Schedules
+4. Check if Can Assign Shift
 5. Reset Schedule
 6. Schedule Summary
-7. Return to previous menu 
+7. Set Employee Schedule
+8. Return to Previous Menu
 
 
 
