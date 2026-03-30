@@ -1,5 +1,21 @@
 package EmployeeManagement;
 public abstract class Employee {
+
+    /**
+    * Abstract base class representing an employee in the system.
+    * Contains common employee attributes and methods for managing
+    * contact info, referrals, scheduling, and payroll.
+    *
+    * @param employeeID
+    * @param firstName
+    * @param lastName
+    * @param departmentID
+    * @param referralCount
+    * @param email
+    * @param phone
+    * @param schedule
+    */
+
     protected int employeeID;
     protected String firstName;
     protected String lastName;

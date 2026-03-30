@@ -5,6 +5,7 @@ public class Recruitment implements Reportable {
      * Makes sure that proper rewards are given for Recruitment activites across departments and externally hired candidates.
      * 
      * @param e
+     * @param d
      * @param fromDept
      * @param toDept
      */
@@ -25,22 +26,22 @@ public class Recruitment implements Reportable {
         System.out.println(e.getFullName() + " transferred from " + fromDept.getDepartmentName() + " to " + toDept.getDepartmentName() + ".");
     }    
 
-    public void fireEmployee(Employee e, Department dept) {
-        if (e == null || dept == null) {
+    public void fireEmployee(Employee e, Department d) {
+        if (e == null || d == null) {
             throw new IllegalArgumentException("Please ensure that the Employee and Departments are not empty.");
         }
 
-        dept.removeEmployee(e.getEmployeeID());
-        System.out.println(e.getFullName() + " has been removed from " + dept.getDepartmentName() + ".");
+        d.removeEmployee(e.getEmployeeID());
+        System.out.println(e.getFullName() + " has been removed from " + d.getDepartmentName() + ".");
     }
 
-    public void hireEmployee(Employee e, Department dept) {
-        if (e == null || dept == null) {
+    public void hireEmployee(Employee e, Department d) {
+        if (e == null || d == null) {
             throw new IllegalArgumentException("Please ensure that the Employee and Departments are not empty.");
         }
 
-        dept.addEmployee(e);
-        System.out.println(e.getFullName() + " has been hired and added to " + dept.getDepartmentName() + ".");
+        d.addEmployee(e);
+        System.out.println(e.getFullName() + " has been hired and added to " + d.getDepartmentName() + ".");
     }
 
     public void internalHire(Employee e, Department fromDept, Department toDept) {
@@ -52,12 +53,12 @@ public class Recruitment implements Reportable {
         System.out.println(e.getFullName() + " has been internally hired into " + toDept.getDepartmentName() + ".");
     }
 
-    public void referral(Employee referrer, Employee candidate, Department dept) {
-        if (referrer == null || candidate == null || dept == null) {
+    public void referral(Employee referrer, Employee candidate, Department d) {
+        if (referrer == null || candidate == null || d == null) {
             throw new IllegalArgumentException("Please ensure that the Employee and Departments are not empty.");
         }
         
-        dept.addEmployee(candidate);
+        d.addEmployee(candidate);
         referrer.addReferral();
         System.out.println(referrer.getFullName() + " referred " + candidate.getFullName()); 
     }

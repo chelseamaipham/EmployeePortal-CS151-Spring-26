@@ -1,6 +1,17 @@
 package EmployeeManagement;
 
 public class Payroll implements Reportable, Scheduler {
+    /**
+     * Creates Pay Stubs and manages Payroll for all employees, including bonuses.
+     * 
+     * @param e
+     * @param frequency
+     * @param dept
+     * @param hours
+     * @param amount
+     * @param bonustype
+     * @param slot
+     */
 
     public void wageStatus(Employee e) {
         System.out.println(e.getFullName() + " wage status: " + e.getPay());
@@ -41,9 +52,9 @@ public class Payroll implements Reportable, Scheduler {
 
 
 
-    public void requestPayrollReport(Department dept) {
-        System.out.println("Payroll report for " + dept.getDepartmentName());
-        for (Employee e : dept.headCount.values()) {
+    public void requestPayrollReport(Department d) {
+        System.out.println("Payroll report for " + d.getDepartmentName());
+        for (Employee e : d.headCount.values()) {
             System.out.println(e.getFullName() + " - " + e.getPay());
         }
     }
@@ -113,7 +124,7 @@ public String scheduleSummary(Employee e) {
         HourlyEmployee he = (HourlyEmployee) e;
         double impact = he.getHW() * he.getRate();
         if (e instanceof HourlyEmployee) {
-            impact += (he.getHW()*he.getRate()*52) - (he.getHW()*he.getRate()); // future impact
+            impact += (he.getHW()*he.getRate()*52) - (he.getHW()*he.getRate());
         }
         return impact;
     }
