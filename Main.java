@@ -145,6 +145,11 @@ public class Main {
         leaveRequestMap.put(2001, lr1);
         leaveRequestMap.put(2002, lr2);
 
+        Benefits b1 = new Benefits(emp1, "Gold", "Active", 1, "2025-01-01", "2026-01-01", "");
+        Benefits b2 = new Benefits(emp2, "Silver", "Active", 2, "2025-01-01", "2026-01-01", "");
+        benefitsMap.put(2001, b1);
+        benefitsMap.put(2002, b2);
+
 
         Scanner scanner = new Scanner(System.in);
         String input;
