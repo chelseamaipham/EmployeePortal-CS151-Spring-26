@@ -250,9 +250,13 @@ public class Main {
             System.out.println("||  2.  View Departments            ||");
             System.out.println("||  3.  View Department Details     ||");
             System.out.println("||  4.  Set Budget                  ||");
-            System.out.println("||  5.  Return to Previous Menu     ||");
+            System.out.println("||  5.  Generate Employee Report    ||");
+            System.out.println("||  6.  Generate Department Report  ||");
+            System.out.println("||  7.  Approve Employee Request    ||");
+            System.out.println("||  8.  Reject Employee Request     ||");
+            System.out.println("||  9.  Return to Previous Menu     ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-5   or   EXIT           ||");
+            System.out.println("||  Enter 1-9   or   EXIT           ||");
             System.out.println("||==================================||");
             String input = scanner.nextLine();
 
@@ -319,7 +323,77 @@ public class Main {
                         System.out.println("Department not found.");
                     }
                     break;
-                case "5":
+                    case "5": // Generate Employee Report
+                    System.out.println("Enter Department ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(intInput)) {
+                        Department d = deptList.get(intInput);
+                        System.out.println("Enter Employee ID: ");
+                        int empID = Integer.parseInt(scanner.nextLine());
+                        if (d.getEmployees().containsKey(empID)) {
+                            Employee e = d.getEmployees().get(empID);
+                            System.out.println(d.generateEmployeeReport(e));
+                        } else {
+                            System.out.println("Employee not found in this department.");
+                        }
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+    
+                case "6": // Generate Department Report
+                    System.out.println("Enter Department ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(intInput)) {
+                        Department d = deptList.get(intInput);
+                        System.out.println(d.generateDepartmentReport(d));
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+    
+                case "7": // Approve Request
+                    System.out.println("Enter Department ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(intInput)) {
+                        Department d = deptList.get(intInput);
+                        System.out.println("Enter Employee ID: ");
+                        int empID = Integer.parseInt(scanner.nextLine());
+                        System.out.println("Enter request type: ");
+                        String reqType = scanner.nextLine();
+                        if (d.getEmployees().containsKey(empID)) {
+                            Employee e = d.getEmployees().get(empID);
+                            boolean approved = d.approveRequest(e, reqType);
+                            System.out.println("Request approved: " + approved);
+                        } else {
+                            System.out.println("Employee not found in this department.");
+                        }
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+    
+                case "8": // Reject Request
+                    System.out.println("Enter Department ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(intInput)) {
+                        Department d = deptList.get(intInput);
+                        System.out.println("Enter Employee ID: ");
+                        int empID = Integer.parseInt(scanner.nextLine());
+                        System.out.println("Enter request type: ");
+                        String reqType = scanner.nextLine();
+                        if (d.getEmployees().containsKey(empID)) {
+                            Employee e = d.getEmployees().get(empID);
+                            boolean rejected = d.rejectRequest(e, reqType);
+                            System.out.println("Request rejected: " + rejected);
+                        } else {
+                            System.out.println("Employee not found in this department.");
+                        }
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;    
+                case "9":
                     System.out.println("Returning to previous menu.");
                     return;
                 default:
@@ -339,9 +413,12 @@ public class Main {
             System.out.println("||  3.  Transfer Employee           ||");
             System.out.println("||  4.  Internal Hire               ||");
             System.out.println("||  5.  Referral                    ||");
-            System.out.println("||  6.  Return to Previous Menu     ||");
+            System.out.println("||  6.  Generate Employee Report    ||");
+            System.out.println("||  7.  Generate Employee Report    ||");
+            System.out.println("||  8.  Calculate Employee Budget   ||");
+            System.out.println("||  9.  Return to Previous Menu     ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-6   or   EXIT           ||");
+            System.out.println("||  Enter 1-9   or   EXIT           ||");
             System.out.println("||==================================||");
             String input = scanner.nextLine();
 
@@ -586,8 +663,62 @@ public class Main {
 
                     break;
 
+                    case "6": // Generate Employee Report
+                    if (empMap.isEmpty()) {
+                        System.out.println("No employees found.");
+                        break;
+                    }
+                    System.out.println("Select employee ID for report:");
+                    for (Integer ID : empMap.keySet()) {
+                        System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                    }
+                    int empID = Integer.parseInt(scanner.nextLine());
+                    if (!empMap.containsKey(empID)) {
+                        System.out.println("Employee not found.");
+                        break;
+                    }
+                    Employee e = empMap.get(empID);
+                    System.out.println(recruitment.generateEmployeeReport(e));
+                    break;
+    
+                case "7": // Generate Department Report
+                    if (deptList.isEmpty()) {
+                        System.out.println("No departments found.");
+                        break;
+                    }
+                    System.out.println("Select department ID for report:");
+                    for (Integer ID : deptList.keySet()) {
+                        System.out.println(ID + ": " + deptList.get(ID).getDepartmentName());
+                    }
+                    deptID = Integer.parseInt(scanner.nextLine());
+                    if (!deptList.containsKey(deptID)) {
+                        System.out.println("Department not found.");
+                        break;
+                    }
+                    Department d = deptList.get(deptID);
+                    System.out.println(recruitment.generateDepartmentReport(d));
+                    break;
+    
+                case "8": // Calculate Employee Budget Impact
+                    if (empMap.isEmpty()) {
+                        System.out.println("No employees found.");
+                        break;
+                    }
+                    System.out.println("Select employee ID for budget impact:");
+                    for (Integer ID : empMap.keySet()) {
+                        System.out.println(ID + ": " + empMap.get(ID).getFullName());
+                    }
+                    int budgetEmpID = Integer.parseInt(scanner.nextLine());
+                    if (!empMap.containsKey(budgetEmpID)) {
+                        System.out.println("Employee not found.");
+                        break;
+                    }
+                    Employee budgetEmp = empMap.get(budgetEmpID);
+                    double impact = recruitment.calculateBudgetImpact(budgetEmp);
+                    System.out.println("Budget Impact for " + budgetEmp.getFullName() + ": $" + impact);
+                    break;    
 
-                case "6": 
+                case "9": 
                     System.out.println("Returning to previous menu.");
                     return;
 
@@ -610,9 +741,15 @@ public class Main {
             System.out.println("||  4.  Request Payroll Report      ||");
             System.out.println("||  5.  View Projected Hours        ||");
             System.out.println("||  6.  Apply Bonus Pay             ||");
-            System.out.println("||  7.  Return to Previous Menu     ||");
+            System.out.println("||  7.  Generate Employee Report    ||");
+            System.out.println("||  8.  Generate Department Report  ||");
+            System.out.println("||  9.  Calculate Employee Budget   ||");
+            System.out.println("||  10.  Can Assign Shift?          ||");
+            System.out.println("||  11.  Reset Employee Schedule    ||");
+            System.out.println("||  12.  Schedule Summary           ||");
+            System.out.println("||  13.  Return to Previous Menu    ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-7   or   EXIT           ||");
+            System.out.println("||  Enter 1-13   or   EXIT          ||");
             System.out.println("||==================================||");
             String input = scanner.nextLine();
  
@@ -621,6 +758,10 @@ public class Main {
                 System.exit(0);
                 return;
             }
+
+            Integer intInput;
+            Employee e;
+            Department d;
  
             switch(input){
 
@@ -633,7 +774,7 @@ public class Main {
                         return;
                     }
 
-                    Integer intInput = Integer.parseInt(input);
+                    intInput = Integer.parseInt(input);
                     if(empMap.containsKey(intInput)){
                         payroll.wageStatus(empMap.get(intInput));
                     } else {
@@ -735,8 +876,67 @@ public class Main {
                         System.out.println("Employee not found.");
                     }
                     break;
- 
-                case "7": 
+
+                    case "7": // Generate Employee Report
+                    System.out.print("Enter Employee ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(empMap.containsKey(intInput)){
+                        e = empMap.get(intInput);
+                        System.out.println(payroll.generateEmployeeReport(e));
+                    } else System.out.println("Employee not found.");
+                    break;
+    
+                case "8": // Generate Department Report
+                    System.out.print("Enter Department ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(deptList.containsKey(intInput)){
+                        d = deptList.get(intInput);
+                        System.out.println(payroll.generateDepartmentReport(d));
+                    } else System.out.println("Department not found.");
+                    break;
+    
+                case "9": // Calculate Employee Budget
+                    System.out.print("Enter Employee ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(empMap.containsKey(intInput)){
+                        e = empMap.get(intInput);
+                        double impact = payroll.calculateBudgetImpact(e);
+                        System.out.println("Budget Impact for " + e.getFullName() + ": $" + impact);
+                    } else System.out.println("Employee not found.");
+                    break;
+    
+                case "10": // Can Assign Shift
+                    System.out.print("Enter Employee ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(empMap.containsKey(intInput)){
+                        e = empMap.get(intInput);
+                        System.out.print("Enter shift slot (e.g. Mon 9-5): ");
+                        String slot = scanner.nextLine();
+                        boolean canAssign = payroll.canAssignShift(e, slot);
+                        System.out.println("Can assign shift: " + canAssign);
+                    } else System.out.println("Employee not found.");
+                    break;
+    
+                case "11": // Reset Employee Schedule
+                    System.out.print("Enter Employee ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(empMap.containsKey(intInput)){
+                        e = empMap.get(intInput);
+                        payroll.resetSchedule(e);
+                        System.out.println("Schedule reset for " + e.getFullName());
+                    } else System.out.println("Employee not found.");
+                    break;
+    
+                case "12": // Schedule Summary
+                    System.out.print("Enter Employee ID: ");
+                    intInput = Integer.parseInt(scanner.nextLine());
+                    if(empMap.containsKey(intInput)){
+                        e = empMap.get(intInput);
+                        System.out.println(payroll.scheduleSummary(e));
+                    } else System.out.println("Employee not found.");
+                    break;    
+
+                case "13": 
                     System.out.println("Returning to previous menu...");
                     return;
  
@@ -755,9 +955,15 @@ public class Main {
             System.out.println("||  1. View Current Benefits        ||");
             System.out.println("||  2. View Benefit Status          ||");
             System.out.println("||  3. Cancel Enrollment            ||");
-            System.out.println("||  4. Return to previous menu      ||");
+            System.out.println("||  4. Generate Employee Report     ||");
+            System.out.println("||  5. Generate Department Report   ||");
+            System.out.println("||  6. Calculate Budget Impact      ||");
+            System.out.println("||  7. Approve Request              ||");
+            System.out.println("||  8. Reject Request               ||");
+            System.out.println("||  9. View Pending Requests        ||");
+            System.out.println("|| 10. Return to previous menu      ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-4   or   EXIT           ||");
+            System.out.println("||  Enter 1-10   or   EXIT          ||");
             System.out.println("||==================================||");
 
             String input = scanner.nextLine();
@@ -803,7 +1009,82 @@ public class Main {
                         System.out.println("No benefits at this time.");
                     }
                     break;
-                case "4":
+                    case "4": // Generate employee report
+                    System.out.println("Enter Employee ID: ");
+                    int empIDReport = Integer.parseInt(scanner.nextLine());
+                    if (benefitsMap.containsKey(empIDReport)) {
+                        Benefits b = benefitsMap.get(empIDReport);
+                        System.out.println(b.generateEmployeeReport(b.employee));
+                    } else {
+                        System.out.println("No benefits at this time.");
+                    }
+                    break;
+    
+                case "5": // Generate department report
+                    System.out.println("Enter Department ID: ");
+                    int deptID = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(deptID)) {
+                        Department d = deptList.get(deptID);
+                        Benefits anyBenefit = benefitsMap.values().stream().findFirst().orElse(null);
+                        if (anyBenefit != null) {
+                            System.out.println(anyBenefit.generateDepartmentReport(d));
+                        } else {
+                            System.out.println("No benefits data available.");
+                        }
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+    
+                case "6": // Calculate budget impact
+                    System.out.println("Enter Employee ID: ");
+                    int empIDBudget = Integer.parseInt(scanner.nextLine());
+                    if (benefitsMap.containsKey(empIDBudget)) {
+                        Benefits b = benefitsMap.get(empIDBudget);
+                        System.out.println("Estimated Budget Impact: $" + b.calculateBudgetImpact(b.employee));
+                    } else {
+                        System.out.println("No benefits at this time.");
+                    }
+                    break;
+    
+                case "7": // Approve request
+                    System.out.println("Enter Employee ID: ");
+                    int empIDApprove = Integer.parseInt(scanner.nextLine());
+                    if (benefitsMap.containsKey(empIDApprove)) {
+                        Benefits b = benefitsMap.get(empIDApprove);
+                        System.out.println("Enter Request Type: ");
+                        String reqType = scanner.nextLine();
+                        System.out.println("Request Approved? " + b.approveRequest(b.employee, reqType));
+                    } else {
+                        System.out.println("No benefits at this time.");
+                    }
+                    break;
+    
+                case "8": // Reject request
+                    System.out.println("Enter Employee ID: ");
+                    int empIDReject = Integer.parseInt(scanner.nextLine());
+                    if (benefitsMap.containsKey(empIDReject)) {
+                        Benefits b = benefitsMap.get(empIDReject);
+                        System.out.println("Enter Request Type: ");
+                        String reqType = scanner.nextLine();
+                        System.out.println("Request Rejected? " + b.rejectRequest(b.employee, reqType));
+                    } else {
+                        System.out.println("No benefits at this time.");
+                    }
+                    break;
+    
+                case "9": // View pending requests
+                    System.out.println("Enter Employee ID: ");
+                    int empIDPending = Integer.parseInt(scanner.nextLine());
+                    if (benefitsMap.containsKey(empIDPending)) {
+                        Benefits b = benefitsMap.get(empIDPending);
+                        System.out.println(b.pendingRequests(b.employee));
+                    } else {
+                        System.out.println("No benefits at this time.");
+                    }
+                    break;
+
+                case "10":
                     System.out.println("Returning to previous menu");
                     return;
             }
@@ -825,9 +1106,15 @@ public class Main {
             System.out.println("||  6. View Reason for Leave        ||");
             System.out.println("||  7. View Hours Left of PTO       ||");
             System.out.println("||  8. View Number of Days of Leave ||");
-            System.out.println("||  9. Return to Previous Menu      ||");
+            System.out.println("||  9. Generate Employee Report     ||");
+            System.out.println("|| 10. Generate Department Report   ||");
+            System.out.println("|| 11. Calculate Budget Impact      ||");
+            System.out.println("|| 12. Approve Request (Interface)  ||");
+            System.out.println("|| 13. Reject Request (Interface)   ||");
+            System.out.println("|| 14. View Pending Requests        ||");
+            System.out.println("|| 15. Return to Previous Menu      ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-9   or   EXIT           ||");
+            System.out.println("||  Enter 1-15   or   EXIT          ||");
             System.out.println("||==================================||");
 
 
@@ -939,8 +1226,81 @@ public class Main {
                         System.out.println("Leave request not found.");
                     }
                     break;
-
-                case "9":
+                    case "9": // Generate Employee Report
+                    System.out.println("Enter Employee ID: ");
+                    int empIDReport = Integer.parseInt(scanner.nextLine());
+                    if (leaveRequestMap.containsKey(empIDReport)) {
+                        LeaveRequest leaveR = leaveRequestMap.get(empIDReport);
+                        System.out.println(leaveR.generateEmployeeReport(leaveR.employee));
+                    } else {
+                        System.out.println("Leave request not found.");
+                    }
+                    break;
+    
+                case "10": // Generate Department Report
+                    System.out.println("Enter Department ID: ");
+                    int deptID = Integer.parseInt(scanner.nextLine());
+                    if (deptList.containsKey(deptID)) {
+                        Department d = deptList.get(deptID);
+                        LeaveRequest anyLeave = leaveRequestMap.values().stream().findFirst().orElse(null);
+                        if (anyLeave != null) {
+                            System.out.println(anyLeave.generateDepartmentReport(d));
+                        } else {
+                            System.out.println("No leave data available.");
+                        }
+                    } else {
+                        System.out.println("Department not found.");
+                    }
+                    break;
+    
+                case "11": // Calculate Budget Impact
+                    System.out.println("Enter Employee ID: ");
+                    int empIDBudget = Integer.parseInt(scanner.nextLine());
+                    if (leaveRequestMap.containsKey(empIDBudget)) {
+                        LeaveRequest leaveR = leaveRequestMap.get(empIDBudget);
+                        System.out.println("Estimated Budget Impact: $" + leaveR.calculateBudgetImpact(leaveR.employee));
+                    } else {
+                        System.out.println("Leave request not found.");
+                    }
+                    break;
+    
+                case "12": // Approve Request via interface
+                    System.out.println("Enter Employee ID: ");
+                    int empIDApprove = Integer.parseInt(scanner.nextLine());
+                    if (leaveRequestMap.containsKey(empIDApprove)) {
+                        LeaveRequest leaveR = leaveRequestMap.get(empIDApprove);
+                        System.out.println("Enter Request Type: ");
+                        String reqType = scanner.nextLine();
+                        System.out.println("Request Approved? " + leaveR.approveRequest(leaveR.employee, reqType));
+                    } else {
+                        System.out.println("Leave request not found.");
+                    }
+                    break;
+    
+                case "13": // Reject Request via interface
+                    System.out.println("Enter Employee ID: ");
+                    int empIDReject = Integer.parseInt(scanner.nextLine());
+                    if (leaveRequestMap.containsKey(empIDReject)) {
+                        LeaveRequest leaveR = leaveRequestMap.get(empIDReject);
+                        System.out.println("Enter Request Type: ");
+                        String reqType = scanner.nextLine();
+                        System.out.println("Request Rejected? " + leaveR.rejectRequest(leaveR.employee, reqType));
+                    } else {
+                        System.out.println("Leave request not found.");
+                    }
+                    break;
+    
+                case "14": // View Pending Requests
+                    System.out.println("Enter Employee ID: ");
+                    int empIDPending = Integer.parseInt(scanner.nextLine());
+                    if (leaveRequestMap.containsKey(empIDPending)) {
+                        LeaveRequest leaveR = leaveRequestMap.get(empIDPending);
+                        System.out.println(leaveR.pendingRequests(leaveR.employee));
+                    } else {
+                        System.out.println("Leave request not found.");
+                    }
+                    break;
+                case "15":
                     System.out.println("Returning to previous menu.");
                     return;
 
@@ -957,9 +1317,12 @@ public class Main {
             System.out.println("||  1.  View Employee Schedule      ||");
             System.out.println("||  2.  View Total Hours            ||");
             System.out.println("||  3.  Swap Schedules              ||");
-            System.out.println("||  4.  Return to Previous Menu     ||");
+            System.out.println("||  4. Check if Can Assign Shift    ||");
+            System.out.println("||  5. Reset Schedule               ||");
+            System.out.println("||  6. Schedule Summary             ||");
+            System.out.println("||  7. Return to Previous Menu      ||");
             System.out.println("||==================================||");
-            System.out.println("||  Enter 1-4   or   EXIT           ||");
+            System.out.println("||  Enter 1-7   or   EXIT           ||");
             System.out.println("||==================================||");
             String input = scanner.nextLine();
 
@@ -1039,7 +1402,49 @@ public class Main {
                     System.out.println(swapFrom.getSchedule().swapSchedule(swapFrom, swapWith));
                     break;
  
-                case "4":
+                    case "4": // Check if can assign shift
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equalsIgnoreCase("EXIT")) return;
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        Employee e = empMap.get(intInput);
+                        System.out.print("Enter shift slot (e.g., YYYY-MM-DD): ");
+                        String slot = scanner.nextLine();
+                        System.out.println("Can assign shift? " + e.getSchedule().canAssignShift(e, slot));
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+    
+                case "5": // Reset schedule
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equalsIgnoreCase("EXIT")) return;
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        Employee e = empMap.get(intInput);
+                        e.getSchedule().resetSchedule(e);
+                        System.out.println("Schedule reset for " + e.getFullName());
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;
+    
+                case "6": // Schedule summary
+                    System.out.print("Enter Employee ID: ");
+                    input = scanner.nextLine();
+                    if(input.equalsIgnoreCase("EXIT")) return;
+                    intInput = Integer.parseInt(input);
+                    if(empMap.containsKey(intInput)){
+                        Employee e = empMap.get(intInput);
+                        System.out.println(e.getSchedule().scheduleSummary(e));
+                    } else {
+                        System.out.println("Employee not found.");
+                    }
+                    break;    
+
+                case "7":
                     System.out.println("Returning to previous menu...");
                     return;
  

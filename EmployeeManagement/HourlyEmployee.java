@@ -76,7 +76,7 @@ public class HourlyEmployee extends Employee{
                "\nDepartment ID: " + this.getDepartmentID() +
                "\nEmail: " + this.getEmail() + 
                "\nPhone: " + this.getPhone() + 
-               "\n Referrals: " + this.getReferralCount() +
+               "\nReferrals: " + this.getReferralCount() +
                "\nHourly Rate: " + this.getRate() +
                "\nHours Worked: " + this.getHW() +
                "\nEstimated Annual Pay: " + this.estimateAnnualPay() +

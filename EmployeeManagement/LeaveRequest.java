@@ -5,7 +5,7 @@ public class LeaveRequest implements Reportable, Approver {
     private String status;
     private String leaveType;
     private int numDaysLeave;
-    private Employee employee;
+    public Employee employee;
     private int hoursLeftPTO;
     private String reason;
     private LeaveRequest leaveRequest;
