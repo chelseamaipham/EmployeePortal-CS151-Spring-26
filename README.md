@@ -39,6 +39,26 @@ All menus follow the same pattern for finding employees and departments:
 
 
 ## Installation Instructions
+### Preqequesities:
+- Java JDK
+- VS Code
+
+### 1. Cloning the Repository
+Open a terminal and run:
+```
+git clone https://github.com/your-org/EmployeePortal-CS151-Spring-26.git
+cd EmployeePortal-CS151-Spring-26
+```
+
+### 2. Running the Program
+
+From the root of the project, compile and run using the command line:
+
+1. Compile all Java files.
+2. Run the program, specifically run Main.java.
+3. The main menu will appear in the terminal.
+
+
 
 
 ## Usage
